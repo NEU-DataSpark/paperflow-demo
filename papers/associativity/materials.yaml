@@ -10,7 +10,7 @@ items:
   role: claim
 - ref: assoc:H-005
   role: claim
-  note: 'The control: it is refuted, and that is what makes the other four results readable.'
+  note: The control. Its result (rounding-level failure) is what makes the other four readable.
 - ref: assoc:D-001
   role: evidence
 - ref: assoc:D-002
@@ -34,3 +34,25 @@ items:
   role: method
 - ref: assoc:S-003
   role: method
+- ref: assoc:Q-001
+  role: method
+- ref: assoc:Q-002
+  role: method
+- ref: assoc:Q-003
+  role: method
+- ref: assoc:Q-004
+  role: method
+- ref: assoc:Q-005
+  role: method
+  note: 'Splits the control: how often the two orders differ.'
+- ref: assoc:Q-006
+  role: method
+  note: 'Splits the control: how large the difference is.'
+- ref: assoc:D-006
+  role: evidence
+- ref: assoc:P-002
+  role: evidence
+  note: Puts the size of the floating-point differences next to their frequency.
+- ref: assoc:deviation
+  role: method
+  note: The rule that tests the size of the differences.

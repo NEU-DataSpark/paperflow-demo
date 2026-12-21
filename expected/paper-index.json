@@ -4,7 +4,7 @@
     "title": "Is addition associative across number systems? A worked example",
     "language": "en",
     "venue": "Example only",
-    "snapshot": "v1"
+    "snapshot": "v2"
   },
   "sections": [
     {
@@ -59,6 +59,18 @@
               "sha256": "3c36858490d96e4a6337c97395ce726ec894daa3072cd1b743943fa0b05b7e9a"
             }
           ]
+        },
+        {
+          "ref": "assoc:P-002",
+          "as": "table",
+          "record": "../../products/P-002/product.json",
+          "files": [
+            {
+              "role": "data",
+              "path": "../../products/P-002/data.csv",
+              "sha256": "70d0285b889305b9e6f65f3a56e8a3a1e5f2885f834b6ba3ec6853b80eca9a42"
+            }
+          ]
         }
       ],
       "sources": []
@@ -87,6 +99,17 @@
               "sha256": "3c36858490d96e4a6337c97395ce726ec894daa3072cd1b743943fa0b05b7e9a"
             }
           ]
+        },
+        {
+          "ref": "assoc:P-002",
+          "record": "../../products/P-002/product.json",
+          "files": [
+            {
+              "role": "data",
+              "path": "../../products/P-002/data.csv",
+              "sha256": "70d0285b889305b9e6f65f3a56e8a3a1e5f2885f834b6ba3ec6853b80eca9a42"
+            }
+          ]
         }
       ],
       "sources": []
@@ -110,6 +133,17 @@
               "role": "data",
               "path": "../../products/P-001/data.csv",
               "sha256": "3c36858490d96e4a6337c97395ce726ec894daa3072cd1b743943fa0b05b7e9a"
+            }
+          ]
+        },
+        {
+          "ref": "assoc:P-002",
+          "record": "../../products/P-002/product.json",
+          "files": [
+            {
+              "role": "data",
+              "path": "../../products/P-002/data.csv",
+              "sha256": "70d0285b889305b9e6f65f3a56e8a3a1e5f2885f834b6ba3ec6853b80eca9a42"
             }
           ]
         }
@@ -143,9 +177,18 @@
         "ref": "assoc:D-005",
         "record": "../../data/D-005/dataset.yaml",
         "manifest": "../../data/D-005/manifest.json"
+      },
+      {
+        "ref": "assoc:D-006",
+        "record": "../../data/D-006/dataset.yaml",
+        "manifest": "../../data/D-006/manifest.json"
       }
     ],
     "rules": [
+      {
+        "ref": "assoc:deviation",
+        "record": "../../rules/deviation.yaml"
+      },
       {
         "ref": "assoc:equality",
         "record": "../../rules/equality.yaml"
@@ -174,7 +217,7 @@
       },
       {
         "ref": "assoc:H-005",
-        "status": "refuted",
+        "status": "supported",
         "record": "../../hypotheses/H-005.yaml"
       }
     ]

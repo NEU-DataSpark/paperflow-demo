@@ -25,9 +25,11 @@ sections:
   - assoc:H-005
   uses:
   - assoc:P-001
+  - assoc:P-002
 - id: PS-4
   title: Limitations
   kind: limitations
   text: text.md#ps-4
   uses:
   - assoc:P-001
+  - assoc:P-002
