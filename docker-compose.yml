@@ -1,0 +1,19 @@
+# Read this study in a browser with Paperflow Viewer.
+#   docker compose up --build        then open http://localhost:8080
+#   VIEWER_PORT=9000 docker compose up --build
+# The viewer renders the study mounted at /study with `paperflow render` and serves the page. A study with errors is refused and the
+# container stops with the list of errors. After editing the study, run `docker compose restart viewer` to render it again.
+# The image is built from the viewer repository. Once ghcr.io/neu-dataspark/paperflow-viewer is public you can use it instead:
+# replace `build` with `image: ghcr.io/neu-dataspark/paperflow-viewer:edge`.
+services:
+  viewer:
+    build:
+      context: https://github.com/NEU-DataSpark/paperflow-viewer.git#main
+      args:
+        PAPERFLOW_REF: main
+    image: paperflow-viewer:local
+    ports:
+      - "${VIEWER_PORT:-8080}:8080"
+    volumes:
+      - .:/study:ro
+    restart: unless-stopped
