@@ -4,7 +4,7 @@
     "title": "Is addition associative across number systems? A worked example",
     "language": "en",
     "venue": "Example only",
-    "snapshot": "v2"
+    "snapshot": "v3"
   },
   "sections": [
     {
@@ -37,20 +37,14 @@
         "assoc:H-005"
       ],
       "content": {
-        "type": "report",
-        "ref": "assoc:R-1",
-        "record": "../../presentation/report.yaml",
-        "texts": [
-          {
-            "file": "../../presentation/text.md",
-            "anchor": "r-1"
-          }
-        ]
+        "type": "own",
+        "file": "text.md",
+        "anchor": "ps-2"
       },
+      "overrides": "assoc:R-1",
       "products": [
         {
           "ref": "assoc:P-001",
-          "as": "table",
           "record": "../../products/P-001/product.json",
           "files": [
             {
@@ -62,7 +56,6 @@
         },
         {
           "ref": "assoc:P-002",
-          "as": "table",
           "record": "../../products/P-002/product.json",
           "files": [
             {
@@ -73,7 +66,16 @@
           ]
         }
       ],
-      "sources": []
+      "sources": [
+        {
+          "ref": "assoc:S-002",
+          "record": "../../sources/S-002/source.yaml"
+        },
+        {
+          "ref": "assoc:S-003",
+          "record": "../../sources/S-003/source.yaml"
+        }
+      ]
     },
     {
       "id": "PS-3",

@@ -1,0 +1,14 @@
+id: V-001
+schema_version: "1.0"
+on: v2
+label: R1
+gist: The Results section mixes the four exact number-system results with the floating-point control; keep them apart.
+concerns:
+  - assoc:H-005
+  - PS-2
+disposition: addressed
+response: "PS-2 now has its own text that replaces the study's report section R-1. It states the four exact results first and the floating-point control separately, and says that the control is about the check, not about the number systems. No study record changed."
+responded_by: llm
+changes:
+  - PS-2
+resolved_in: v3

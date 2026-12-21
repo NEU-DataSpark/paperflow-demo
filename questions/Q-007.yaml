@@ -1,0 +1,10 @@
+id: Q-007
+schema_version: "1.0"
+drafted_by: llm
+title: "Floating-point: how the differences depend on magnitude"
+question: Do the differences between the two addition orders of 64-bit floating-point numbers grow with the size of the numbers added?
+hypothesis: H-005
+approach: Group the raw triples of Q-005 by the order of magnitude of their largest number and compare the differences group by group.
+status: retired
+data_needs: []
+superseded_by: Q-006

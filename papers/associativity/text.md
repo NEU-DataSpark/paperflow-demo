@@ -2,6 +2,12 @@
 
 Addition of positive integers is known to be associative ({{cite:assoc:S-001}}). This example paper asks whether the same holds in the integers, the finite decimals, the complex numbers and the real numbers, and whether a check of that kind would notice a failure if there were one.
 
+## ps-2
+
+**Exact number systems.** The check draws {{cell:assoc:P-001#integer@n}} random triples in each of four number systems and compares the two addition orders with exact arithmetic. The number of counterexamples is {{cell:assoc:P-001#integer@violations}} for the integers, {{cell:assoc:P-001#decimal@violations}} for the finite decimals, {{cell:assoc:P-001#complex@violations}} for the complex numbers (added by real and imaginary part, {{cite:assoc:S-002}}) and {{cell:assoc:P-001#real@violations}} for the real numbers. These results only say that no counterexample was found in the range sampled.
+
+**Floating-point control.** This is a different kind of result and is kept apart from the four above. The same decimals held as sixty-four-bit binary floating-point numbers ({{cite:assoc:S-003}}) give {{cell:assoc:P-001#float64@violations}} counterexamples, {{cell:assoc:P-001#float64@violation_rate}} of the triples. The control was split into two questions studied on the same triples: how often the orders differ, and how large the difference is. The largest absolute difference is {{cell:assoc:P-002#float64@max_abs_diff}} and the largest relative difference is {{cell:assoc:P-002#float64@max_rel_diff}}, which is rounding error. The control shows that the check can find a failure; it says nothing about the four number systems.
+
 ## ps-3
 
 The check found {{cell:assoc:P-001#integer@violations}} counterexamples in the integers and none in the other three exact number systems, so the sampled triples give no reason to doubt associativity there. The floating-point control is what gives that statement weight: the same decimals held as binary floating-point numbers give different results in the two orders for {{cell:assoc:P-001#float64@violations}} of {{cell:assoc:P-001#float64@n}} triples, so the check can see a failure when there is one.

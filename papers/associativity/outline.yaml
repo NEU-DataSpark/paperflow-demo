@@ -9,7 +9,9 @@ sections:
 - id: PS-2
   title: Results
   kind: results
-  from: assoc:R-1
+  text: text.md#ps-2
+  overrides: assoc:R-1
+  overrides_sha256: bf521c3924b2df6bc1b97ef52f879df0488cd555b314c0631f074bfa070911d7
   answers:
   - assoc:H-001
   - assoc:H-002
