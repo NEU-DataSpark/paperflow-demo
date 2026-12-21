@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "files": [
+    {
+      "path": "derived/summary.csv",
+      "sha256": "4a853f3964aed0187f3eb96e78eab2f816f52fb64fb31506ff968915d758d90f",
+      "bytes": 82
+    }
+  ],
+  "dir_sha256": "45fdc26ff58de7c7a7cc3a4a6f33d5e716b74b397048e5182c4f534e95f5aac4"
+}

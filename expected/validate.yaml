@@ -6,7 +6,7 @@ recorded_verdicts:
   H-002: supported
   H-003: supported
   H-004: supported
-  H-005: refuted
+  H-005: supported
 warnings:
   - code: W-NO-COUNTER
     objects: [H-003]

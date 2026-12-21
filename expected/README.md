@@ -12,9 +12,10 @@ A small simulated study used to demonstrate the Paperflow structure and as a val
 | --- | --- |
 | Source | 3 |
 | Hypothesis | 5 |
-| Dataset | 5 |
-| Rule | 1 |
-| Product | 1 |
+| Question | 6 |
+| Dataset | 6 |
+| Rule | 2 |
+| Product | 2 |
 | Report section | 1 |
 
 ## Relationship graph
@@ -23,35 +24,49 @@ The complete graph of every reference, including rules and report links, is in [
 
 ## Hypotheses
 
-| ID | Title | Recorded verdict | Basis | Data | Products |
+| ID | Title | Recorded verdict | Basis | Questions | Products |
 | --- | --- | --- | --- | --- | --- |
-| H-001 | Addition of integers (including zero and negatives) is associative | supported | S-001 | D-001 | P-001 |
-| H-002 | Addition of finite decimals is associative | supported | S-001 | D-002 | P-001 |
-| H-003 | Addition of complex numbers is associative | supported | S-002 | D-003 | P-001 |
-| H-004 | Addition of real numbers is associative | supported | S-001 | D-004 | P-001 |
-| H-005 | Control: addition of 64-bit binary floating-point numbers is associative | refuted | S-003 | D-005 | P-001 |
+| H-001 | Addition of integers (including zero and negatives) is associative | supported | S-001 | Q-001 | P-001 |
+| H-002 | Addition of finite decimals is associative | supported | S-001 | Q-002 | P-001 |
+| H-003 | Addition of complex numbers is associative | supported | S-002 | Q-003 | P-001 |
+| H-004 | Addition of real numbers is associative | supported | S-001 | Q-004 | P-001 |
+| H-005 | Control: 64-bit floating-point addition fails exact associativity, but only at rounding level | supported | S-003 | Q-005, Q-006 | P-001, P-002 |
+
+## Questions
+
+| ID | Hypothesis | Question | Data | Answered by |
+| --- | --- | --- | --- | --- |
+| Q-001 | H-001 | Among random integer triples (zero and negatives included), does any triple give different results when the first two or the last two are added first? | D-001 | P-001 |
+| Q-002 | H-002 | Among random triples of finite decimals, does any triple give different results in the two addition orders? | D-002 | P-001 |
+| Q-003 | H-003 | Among random triples of complex numbers, does any triple give different results in the two addition orders? | D-003 | P-001 |
+| Q-004 | H-004 | Among random triples of real numbers of the form a + b*sqrt(2), does any triple give different results in the two addition orders? | D-004 | P-001 |
+| Q-005 | H-005 | Among random triples of 64-bit floating-point numbers, how often do the two addition orders give different results under exact comparison? | D-005 | P-001, P-002 |
+| Q-006 | H-005 | When the two addition orders differ for 64-bit floating-point numbers, how large is the difference compared with the size of the numbers? | D-006 | P-002 |
 
 ## Datasets
 
-| ID | Title | Status | Serves | Rules |
-| --- | --- | --- | --- | --- |
-| D-001 | Integer triples (zero and negatives included) and the results of both addition orders | active | H-001 | equality@2 |
-| D-002 | Finite decimal triples and the results of both addition orders | active | H-002 | equality@2 |
-| D-003 | Complex-number triples and the results of both addition orders | active | H-003 | equality@2 |
-| D-004 | Real-number triples and the results of both addition orders | active | H-004 | equality@2 |
-| D-005 | Control: 64-bit binary floating-point triples and the results of both addition orders | active | H-005 | equality@2 |
+| ID | Title | Status | Questions | Derived from | Rules |
+| --- | --- | --- | --- | --- | --- |
+| D-001 | Integer triples (zero and negatives included) and the results of both addition orders | active | Q-001 | - | equality@2 |
+| D-002 | Finite decimal triples and the results of both addition orders | active | Q-002 | - | equality@2 |
+| D-003 | Complex-number triples and the results of both addition orders | active | Q-003 | - | equality@2 |
+| D-004 | Real-number triples and the results of both addition orders | active | Q-004 | - | equality@2 |
+| D-005 | Control: 64-bit binary floating-point triples and the results of both addition orders | active | Q-005 | - | equality@2 |
+| D-006 | Control: how large the differences are between the two addition orders of the 64-bit floating-point triples | active | Q-006 | D-005 | deviation@1 |
 
 ## Products
 
-| ID | Title | Kind | Status | Inputs | Tests |
-| --- | --- | --- | --- | --- | --- |
-| P-001 | Associativity check results by number system | table | ok | D-001, D-002, D-003, D-004, D-005 | H-001, H-002, H-003, H-004, H-005 |
+| ID | Title | Kind | Status | Inputs | Answers | Tests |
+| --- | --- | --- | --- | --- | --- | --- |
+| P-001 | Associativity check results by number system | table | ok | D-001, D-002, D-003, D-004, D-005 | Q-001, Q-002, Q-003, Q-004, Q-005 | H-001, H-002, H-003, H-004, H-005 |
+| P-002 | Floating-point control: how often the addition orders differ and by how much | table | ok | D-005, D-006 | Q-005, Q-006 | H-005 |
 
 ## Rules
 
 | Name | Version | Used by |
 | --- | --- | --- |
-| equality | 2 | D-001, D-002, D-003, D-004, D-005, P-001 |
+| deviation | 1 | D-006, P-002 |
+| equality | 2 | D-001, D-002, D-003, D-004, D-005, P-001, P-002 |
 
 ## Sources
 
@@ -65,4 +80,4 @@ The complete graph of every reference, including rules and report links, is in [
 
 | ID | Title | Answers | Uses |
 | --- | --- | --- | --- |
-| R-1 | Results for four number systems and one control | H-001, H-002, H-003, H-004, H-005 | P-001 |
+| R-1 | Results for four number systems and one control | H-001, H-002, H-003, H-004, H-005 | P-001, P-002 |

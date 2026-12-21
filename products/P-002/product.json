@@ -1,0 +1,120 @@
+{
+  "id": "P-002",
+  "schema_version": "1.0",
+  "kind": "table",
+  "title": "Floating-point control: how often the addition orders differ and by how much",
+  "question": "For 64-bit floating-point triples, how often do the two addition orders give different results, and how large is the largest difference compared with the size of the numbers?",
+  "answers": [
+    "Q-005",
+    "Q-006"
+  ],
+  "tests": [
+    "H-005"
+  ],
+  "inputs": [
+    {
+      "ref": "D-005",
+      "sha256": "0739e0f4dbce8f3194beabb0d14fc621602fdd4c53e451151683ce9fb3fdc9c2"
+    },
+    {
+      "ref": "D-006",
+      "sha256": "45fdc26ff58de7c7a7cc3a4a6f33d5e716b74b397048e5182c4f534e95f5aac4"
+    }
+  ],
+  "rules": [
+    {
+      "name": "equality",
+      "version": 2,
+      "sha256": "8987faa3d5a2c73e67b06bd7204356e69ca7e6ea8f629241babaf6626682d0be"
+    },
+    {
+      "name": "deviation",
+      "version": 1,
+      "sha256": "cf43907a3fe66cfa74b129307ce341e8166cc8eb6ae8ecfe80a910a4daa5909d"
+    }
+  ],
+  "code": {
+    "path": "tools/make_products.py",
+    "commit": null,
+    "sha256": "7e2e07fe9906d84a7892b5bcc0a34bf56593f696c589b7b0a4ceb36361fc3119"
+  },
+  "params": {},
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "70d0285b889305b9e6f65f3a56e8a3a1e5f2885f834b6ba3ec6853b80eca9a42"
+    }
+  ],
+  "key": [
+    "domain"
+  ],
+  "columns": [
+    {
+      "name": "domain",
+      "role": "key",
+      "type": "string",
+      "label": "Number system"
+    },
+    {
+      "name": "n",
+      "role": "measure",
+      "type": "int",
+      "label": "Triples sampled"
+    },
+    {
+      "name": "violations",
+      "role": "measure",
+      "type": "int",
+      "label": "Counterexamples (Q-005, from D-005)"
+    },
+    {
+      "name": "violation_rate",
+      "role": "measure",
+      "type": "float",
+      "unit": "ratio",
+      "format": "0.0%",
+      "label": "Counterexample rate (Q-005, from D-005)"
+    },
+    {
+      "name": "max_abs_diff",
+      "role": "measure",
+      "type": "float",
+      "label": "Largest absolute difference (Q-006, from D-006)"
+    },
+    {
+      "name": "max_rel_diff",
+      "role": "measure",
+      "type": "float",
+      "unit": "ratio",
+      "label": "Largest relative difference (Q-006, from D-006)"
+    }
+  ],
+  "limits": [
+    {
+      "text": "The two questions are answered from the same sample of triples (D-006 is derived from D-005), so they are not independent evidence: a different sample could change both.",
+      "severity": "warn"
+    },
+    {
+      "text": "The relative difference is measured against the largest operand, not against the exact sum, so it says how large the error is compared with the numbers added, not compared with the result.",
+      "severity": "info"
+    },
+    {
+      "text": "This is a control experiment on binary floating point, which is not a number system of mathematics.",
+      "severity": "warn"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_at": "2026-12-20T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-005#derived"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-006#derived"
+    }
+  ]
+}

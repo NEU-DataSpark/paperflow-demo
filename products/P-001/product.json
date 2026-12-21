@@ -4,6 +4,13 @@
   "kind": "table",
   "title": "Associativity check results by number system",
   "question": "In each number system, do random triples always give the same result when the first two are added first and when the last two are added first?",
+  "answers": [
+    "Q-001",
+    "Q-002",
+    "Q-003",
+    "Q-004",
+    "Q-005"
+  ],
   "tests": [
     "H-001",
     "H-002",
@@ -43,7 +50,7 @@
   "code": {
     "path": "tools/make_products.py",
     "commit": null,
-    "sha256": "848829b4c6f7e568d76265e3f95f45779ca1bd6f190063f451e662d1f8983e31"
+    "sha256": "7e2e07fe9906d84a7892b5bcc0a34bf56593f696c589b7b0a4ceb36361fc3119"
   },
   "params": {},
   "outputs": [
