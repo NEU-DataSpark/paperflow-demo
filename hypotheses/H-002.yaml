@@ -12,18 +12,19 @@ basis:
     locator: "text.txt"
     claim: "Decimals are real numbers, so the stated result for real numbers is the baseline expectation"
     quote: "This is always true when performing additions and multiplications of real numbers, since addition and multiplication of real numbers are associative operations."
-data_needs: [D-002]
 expects: [P-001]
 report_slot: R-1
 decision_rule:
   version: 1
   frozen_at: 2026-12-20
-  frozen_sha256: fbee0ceaf33ccb9f1bcecf884903ac5cd0d253c9a9a6caa57fc9d304f61efbd0
+  frozen_sha256: 71816b77cee171a8bb3d9c575625e25d2163fd44df7e227b28f9a09844850468
   frozen_by: llm
   frozen_version: 1
+  questions:
+    - Q-002
   tests:
-    - {id: T1, product: P-001, where: {domain: decimal}, field: violations, op: "==", value: 0}
-    - {id: T2, product: P-001, where: {domain: decimal}, field: violations, op: ">", value: 0}
+    - {id: T1, question: Q-002, product: P-001, where: {domain: decimal}, field: violations, op: "==", value: 0}
+    - {id: T2, question: Q-002, product: P-001, where: {domain: decimal}, field: violations, op: ">", value: 0}
   support_if: {all: [T1]}
   refute_if: {any: [T2]}
 changes:

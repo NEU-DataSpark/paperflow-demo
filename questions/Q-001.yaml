@@ -1,0 +1,10 @@
+id: Q-001
+schema_version: "1.0"
+drafted_by: llm
+title: "Integer counterexample search"
+question: "Among random integer triples (zero and negatives included), does any triple give different results when the first two or the last two are added first?"
+hypothesis: H-001
+approach: "Draw two thousand random triples of integers and compare the two addition orders with exact arithmetic."
+status: active
+data_needs:
+  - D-001

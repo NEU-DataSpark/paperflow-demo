@@ -1,0 +1,10 @@
+id: Q-005
+schema_version: "1.0"
+drafted_by: llm
+title: "Floating-point: how often the orders differ"
+question: "Among random triples of 64-bit floating-point numbers, how often do the two addition orders give different results under exact comparison?"
+hypothesis: H-005
+approach: "Draw two thousand random triples of floating-point numbers and count the triples whose two results differ."
+status: active
+data_needs:
+  - D-005

@@ -2,7 +2,6 @@ id: D-001
 schema_version: "1.0"
 title: "Integer triples (zero and negatives included) and the results of both addition orders"
 status: active
-serves: [H-001]
 method:
   protocol: method.md
   cites: []

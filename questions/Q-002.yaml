@@ -1,0 +1,10 @@
+id: Q-002
+schema_version: "1.0"
+drafted_by: llm
+title: "Decimal counterexample search"
+question: "Among random triples of finite decimals, does any triple give different results in the two addition orders?"
+hypothesis: H-002
+approach: "Draw two thousand random triples of decimals with six fractional digits and compare the two orders with exact decimal arithmetic."
+status: active
+data_needs:
+  - D-002

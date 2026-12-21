@@ -1,0 +1,29 @@
+id: D-006
+schema_version: "1.0"
+title: "Control: how large the differences are between the two addition orders of the 64-bit floating-point triples"
+status: active
+derived_from: [D-005]
+method:
+  protocol: method.md
+  cites: []
+  collect: "none: no new collection; the triples are the raw data of D-005"
+  params: {source: D-005}
+runs: runs.csv
+collected_at: 2026-12-20
+raw:
+  storage: git
+  readonly: true
+manifest: manifest.json
+tables:
+  - name: summary
+    file: derived/summary.csv
+    key: [domain]
+    columns:
+      - {name: domain, type: string, role: key}
+      - {name: n, type: int, role: measure}
+      - {name: differing, type: int, role: measure}
+      - {name: max_abs_diff, type: float, role: measure}
+      - {name: max_rel_diff, type: float, role: measure, unit: ratio}
+derive:
+  rules: [deviation@1]
+  command: "python3 tools/generate.py deviation --domain float64 --source data/D-005 --out data/D-006"

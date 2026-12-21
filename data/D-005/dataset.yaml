@@ -2,7 +2,6 @@ id: D-005
 schema_version: "1.0"
 title: "Control: 64-bit binary floating-point triples and the results of both addition orders"
 status: active
-serves: [H-005]
 method:
   protocol: method.md
   cites: []

@@ -1,0 +1,10 @@
+id: Q-003
+schema_version: "1.0"
+drafted_by: llm
+title: "Complex counterexample search"
+question: "Among random triples of complex numbers, does any triple give different results in the two addition orders?"
+hypothesis: H-003
+approach: "Draw two thousand random triples of complex numbers with rational parts and add them component by component with exact fractions."
+status: active
+data_needs:
+  - D-003

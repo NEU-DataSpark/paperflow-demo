@@ -1,0 +1,10 @@
+id: Q-006
+schema_version: "1.0"
+drafted_by: llm
+title: "Floating-point: how large the differences are"
+question: "When the two addition orders differ for 64-bit floating-point numbers, how large is the difference compared with the size of the numbers?"
+hypothesis: H-005
+approach: "Re-use the raw triples of Q-005 (no new collection) and measure the absolute and the relative difference of each triple, as defined in the deviation rule."
+status: active
+data_needs:
+  - D-006

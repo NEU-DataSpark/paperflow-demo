@@ -1,0 +1,11 @@
+name: deviation
+schema_version: "1.0"
+version: 1
+params:
+  scale: largest_operand_magnitude
+definitions:
+  abs_diff: "for a triple (a, b, c), the absolute value of (a+b)+c minus a+(b+c), as recorded in the two results"
+  rel_diff: "abs_diff divided by the largest of |a|, |b| and |c|; this does not blow up when the exact sum is close to zero"
+  max_rel_diff: "the largest rel_diff among all triples of the sample"
+changes:
+  - {version: 1, date: 2026-12-20, what: "Created before the size of the differences was computed", why: "Q-006 asks how large the floating-point differences are, which the equality rule does not define"}

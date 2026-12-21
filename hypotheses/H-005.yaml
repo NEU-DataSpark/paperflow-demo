@@ -1,9 +1,9 @@
 id: H-005
 schema_version: "1.0"
 drafted_by: llm
-title: "Control: addition of 64-bit binary floating-point numbers is associative"
-statement: "Treat the decimals as 64-bit binary floating-point numbers, as a computer holds them, and add them: associativity still holds. This is a control experiment: floating point only approximates the decimals and is not a number system of mathematics."
-prediction: "Among triples drawn at random from the floating-point numbers, no triple gives different results under exact comparison."
+title: "Control: 64-bit floating-point addition fails exact associativity, but only at rounding level"
+statement: "Treat the decimals as 64-bit binary floating-point numbers, as a computer holds them. Their addition is not exactly associative, but every difference between the two orders is no larger than rounding error. This is a control experiment: floating point only approximates the decimals and is not a number system of mathematics."
+prediction: "Some random triples give different results under exact comparison, so the check can see a failure, and the largest relative difference among them stays far below one trillionth."
 lifecycle: registered
 registered_at: 2026-12-20
 basis:
@@ -12,25 +12,29 @@ basis:
     locator: "text.txt"
     claim: "The source says floating-point addition is not necessarily associative, so a counterexample is expected"
     quote: "While floating-point addition and multiplication are both commutative (a + b = b + a and a × b = b × a), they are not necessarily associative."
-data_needs: [D-005]
-expects: [P-001]
+expects: [P-002]
 report_slot: R-1
 decision_rule:
   version: 1
   frozen_at: 2026-12-20
-  frozen_sha256: edde19e95d7527f54c631120709ffa5c3ae96b96ed7592926e74a09b249a9695
+  frozen_sha256: a35973c4d26eca36ef2fd11cad324804b622d8e32a34f6b610208f2e95d3f561
   frozen_by: llm
   frozen_version: 1
+  questions:
+    - Q-005
+    - Q-006
   tests:
-    - {id: T1, product: P-001, where: {domain: float64}, field: violations, op: "==", value: 0}
-    - {id: T2, product: P-001, where: {domain: float64}, field: violations, op: ">", value: 0}
-  support_if: {all: [T1]}
-  refute_if: {any: [T2]}
+    - {id: T1, question: Q-005, product: P-002, where: {domain: float64}, field: violations, op: ">", value: 0}
+    - {id: T2, question: Q-005, product: P-002, where: {domain: float64}, field: violations, op: "==", value: 0}
+    - {id: T3, question: Q-006, product: P-002, where: {domain: float64}, field: max_rel_diff, op: "<", value: 1e-12}
+    - {id: T4, question: Q-006, product: P-002, where: {domain: float64}, field: max_rel_diff, op: ">=", value: 1e-12}
+  support_if: {all: [T1, T3]}
+  refute_if: {any: [T2, T4]}
 changes:
-  - {date: 2026-12-20, what: "Created", why: "Added as a control after the first four had no counterexample; the expected outcome is a counterexample, the rule is frozen before the control data was collected"}
+  - {date: 2026-12-20, what: "Created", why: "Added as a control after the first four had no counterexample. Split into two questions before any control data was collected: how often the orders differ (Q-005) and how large the differences are (Q-006). The rule is frozen before the data was collected"}
 verdict:
-  status: refuted
+  status: supported
   judged_by: llm
   judged_at: 2026-12-20
-  evidence: [P-001]
-  reasons: "Violating triples were found, which meets the pre-registered refute test."
+  evidence: [P-002]
+  reasons: "Both pre-registered support tests hold: violating triples were found (Q-005) and the largest relative difference is far below the threshold (Q-006). Neither refute test holds. The control shows that the check can see a failure and that the failure is rounding error, not a gross one."

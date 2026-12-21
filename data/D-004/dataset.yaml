@@ -2,7 +2,6 @@ id: D-004
 schema_version: "1.0"
 title: "Real-number triples and the results of both addition orders"
 status: active
-serves: [H-004]
 method:
   protocol: method.md
   cites: []

@@ -1,0 +1,10 @@
+id: Q-004
+schema_version: "1.0"
+drafted_by: llm
+title: "Real counterexample search"
+question: "Among random triples of real numbers of the form a + b*sqrt(2), does any triple give different results in the two addition orders?"
+hypothesis: H-004
+approach: "Draw two thousand random triples of numbers a + b*sqrt(2) with rational a and b and compare the two orders exactly."
+status: active
+data_needs:
+  - D-004
