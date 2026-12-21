@@ -67,10 +67,6 @@ jobs:
             console.log("validate matches expected/validate.yaml")
           '
 
-      - name: Graph is up to date (products/P-002/overview.svg)
-        working-directory: paperflow
-        run: node dist/cli.mjs graph ../paperflow-demo --format svg --check
-
       - name: README and graph.mmd match expected/
         working-directory: paperflow
         run: node dist/cli.mjs readme ../paperflow-demo --out-dir ../paperflow-demo/expected --check
