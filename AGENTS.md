@@ -10,4 +10,17 @@ This repository is a small simulated study used to demonstrate the Paperflow str
 
 - Paperflow does not build products. The scripts in `tools/` are only this demo's own way of producing data and products.
 - Keep this repository valid: after changing data, rules or hypotheses, regenerate the product envelopes and hashes (`paperflow manifest <dataset-id>`, `paperflow seal <product-id>`, or `tools/make_products.py`) and the files in `expected/`. When a hypothesis rule is frozen again, `paperflow freeze` needs a higher `version` and a `changes` entry with that `version`.
+- The rendered presentation page (`index.html`) is produced by CI and is not committed.
 - This repository is a child repository of the NEU-DataSpark monorepo. Commit inside this repository, never in the root repository.
+
+## Checks
+
+There is no build step here. The checks use the Paperflow CLI, built from its own repository (`pnpm install --frozen-lockfile && pnpm build` there). Run them from the study root with `node <paperflow>/dist/cli.mjs` (or `paperflow` when installed), where `<paperflow>` is the `paperflow` checkout and `.` is this study:
+
+- `validate . --no-registry`: no errors, and the warnings match `expected/validate.yaml` (CI compares them with `--json`).
+- `graph . --format svg --check`: `products/P-002/overview.svg` is up to date.
+- `readme . --out-dir expected --check`: `expected/README.md` and `expected/graph.mmd` are up to date.
+- `verify .`: the recorded hashes match the files.
+- `render . --out-dir <dir>`: writes `index.html` to a folder outside the repository.
+
+The `--check` commands write nothing. Do not run `render` into this repository.

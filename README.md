@@ -13,6 +13,8 @@ A demonstration repository for Paperflow. It shows how a research study is laid 
 
 `.github/workflows/ci.yml` checks this study with the Paperflow CLI: it checks out `NEU-DataSpark/paperflow` next to the study, builds it, and runs `validate`, `graph --check` and `readme --check` against the study, comparing with `expected/`.
 
+`.github/workflows/presentation.yml` validates the study, verifies its recorded hashes and renders the presentation page `index.html` with `paperflow render`, uploading it as a workflow artifact. The page is not committed.
+
 The test fixtures with deliberate mistakes are not here. They are in the Paperflow repository under `tests/fixtures/`.
 
 ## Layout
