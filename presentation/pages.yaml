@@ -1,5 +1,0 @@
-pages:
-  - route: /final
-    title: "Results"
-    kind: read
-    sections: [R-1]
