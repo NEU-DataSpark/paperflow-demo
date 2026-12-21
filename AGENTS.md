@@ -1,0 +1,13 @@
+# Paperflow demo agent guide
+
+This repository is a small simulated study used to demonstrate the Paperflow structure and as the validation target of the Paperflow CLI. The root of the repository is the root of the study. The expected results are in `expected/` and `products/P-002/overview.svg`. Test fixtures with deliberate mistakes are not here; they are in the `paperflow` repository under `tests/fixtures/`.
+
+## Language
+
+**Everything in this repository is in English.** This covers documentation, object files, report text, data and product labels, scripts and comments, expected results, commit messages and pull request text. Do not add content in another language. The language of a conversation with a person follows that person; only what is written into the repository must be English.
+
+## Rules
+
+- Paperflow does not build products. The scripts in `tools/` are only this demo's own way of producing data and products.
+- Keep this repository valid: after changing data, rules or hypotheses, regenerate the product envelopes and hashes and the files in `expected/`.
+- This repository is a child repository of the NEU-DataSpark monorepo. Commit inside this repository, never in the root repository.
