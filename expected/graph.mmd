@@ -23,7 +23,6 @@ flowchart LR
   end
   subgraph grp_P["Products"]
     P_001["P-001<br/>Associativity check…"]
-    P_002["P-002<br/>Study overview diag…"]
   end
   subgraph grp_R["Report sections"]
     R_1["R-1<br/>Results for four nu…"]
@@ -61,7 +60,6 @@ flowchart LR
   R_1 -->|"answers"| H_004
   R_1 -->|"answers"| H_005
   R_1 -->|"uses"| P_001
-  R_1 -->|"uses"| P_002
   classDef c_S stroke-width:1px
   classDef c_H stroke-width:1px
   classDef c_D stroke-width:1px
@@ -72,5 +70,5 @@ flowchart LR
   class H_001,H_002,H_003,H_004,H_005 c_H
   class D_001,D_002,D_003,D_004,D_005 c_D
   class rule_equality c_rule
-  class P_001,P_002 c_P
+  class P_001 c_P
   class R_1 c_R

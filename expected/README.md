@@ -6,8 +6,6 @@ Study `associativity`, language `en`.
 
 A small simulated study used to demonstrate the Paperflow structure and as a validation target. The mathematical answers are already known.
 
-![Study overview: sources, hypotheses with recorded verdicts, data, products and the report result](../products/P-002/overview.svg)
-
 ## Counts
 
 | Kind | Count |
@@ -16,12 +14,12 @@ A small simulated study used to demonstrate the Paperflow structure and as a val
 | Hypothesis | 5 |
 | Dataset | 5 |
 | Rule | 1 |
-| Product | 2 |
+| Product | 1 |
 | Report section | 1 |
 
 ## Relationship graph
 
-The picture above shows the main lineage, read from left to right: sources, hypotheses, data, products and the report. The complete graph of every reference, including rules and report links, is in [graph.mmd](graph.mmd) (Mermaid), where arrows point from the object that refers to the object it refers to.
+The complete graph of every reference, including rules and report links, is in [graph.mmd](graph.mmd) (Mermaid), where arrows point from the object that refers to the object it refers to.
 
 ## Hypotheses
 
@@ -48,7 +46,6 @@ The picture above shows the main lineage, read from left to right: sources, hypo
 | ID | Title | Kind | Status | Inputs | Tests |
 | --- | --- | --- | --- | --- | --- |
 | P-001 | Associativity check results by number system | table | ok | D-001, D-002, D-003, D-004, D-005 | H-001, H-002, H-003, H-004, H-005 |
-| P-002 | Study overview diagram | study-overview | ok | - | - |
 
 ## Rules
 
@@ -68,4 +65,4 @@ The picture above shows the main lineage, read from left to right: sources, hypo
 
 | ID | Title | Answers | Uses |
 | --- | --- | --- | --- |
-| R-1 | Results for four number systems and one control | H-001, H-002, H-003, H-004, H-005 | P-001, P-002 |
+| R-1 | Results for four number systems and one control | H-001, H-002, H-003, H-004, H-005 | P-001 |
