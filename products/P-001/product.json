@@ -1,0 +1,142 @@
+{
+  "id": "P-001",
+  "schema_version": "1.0",
+  "kind": "table",
+  "title": "Associativity check results by number system",
+  "question": "In each number system, do random triples always give the same result when the first two are added first and when the last two are added first?",
+  "tests": [
+    "H-001",
+    "H-002",
+    "H-003",
+    "H-004",
+    "H-005"
+  ],
+  "inputs": [
+    {
+      "ref": "D-001",
+      "sha256": "da421b9d0464896673c4758f7e8fae8fac48007fec300fc13b39f6fabfa90150"
+    },
+    {
+      "ref": "D-002",
+      "sha256": "2933f99f0b4b6db41e036af8d92429bbc0a142a8bd975bfb050c16b32a804f05"
+    },
+    {
+      "ref": "D-003",
+      "sha256": "a4bd1b19e47d0d1fb29f0c28565e6bc9ba8c4ff4e20894dc299e0e142070cf42"
+    },
+    {
+      "ref": "D-004",
+      "sha256": "0e0ae303bca12f864a7c723a2743c3e7c300b1c24c23f4a55637fafea1c3ee65"
+    },
+    {
+      "ref": "D-005",
+      "sha256": "0739e0f4dbce8f3194beabb0d14fc621602fdd4c53e451151683ce9fb3fdc9c2"
+    }
+  ],
+  "rules": [
+    {
+      "name": "equality",
+      "version": 2,
+      "sha256": "627921396c213142c366a0c580f22aa1a3e844d251aa07145d4dc0a481fc1adf"
+    }
+  ],
+  "code": {
+    "path": "tools/make_products.py",
+    "commit": null,
+    "sha256": "c56e41194eeebfb5975761665439158627f130894cef9aaa6fd45177e4ee45d0"
+  },
+  "params": {},
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "3c36858490d96e4a6337c97395ce726ec894daa3072cd1b743943fa0b05b7e9a"
+    }
+  ],
+  "key": [
+    "domain"
+  ],
+  "columns": [
+    {
+      "name": "domain",
+      "role": "key",
+      "type": "string",
+      "label": "Number system"
+    },
+    {
+      "name": "label",
+      "role": "label",
+      "type": "string",
+      "label": "Name"
+    },
+    {
+      "name": "n",
+      "role": "measure",
+      "type": "int",
+      "label": "Triples sampled"
+    },
+    {
+      "name": "violations",
+      "role": "measure",
+      "type": "int",
+      "label": "Counterexamples"
+    },
+    {
+      "name": "violation_rate",
+      "role": "measure",
+      "type": "float",
+      "unit": "ratio",
+      "format": "0.0%",
+      "label": "Counterexample rate"
+    },
+    {
+      "name": "sample_space",
+      "role": "label",
+      "type": "string",
+      "label": "Sample space"
+    }
+  ],
+  "limits": [
+    {
+      "text": "Zero counterexamples only means none was found in this sample; it is not a proof, and the conclusion covers only the numbers sampled.",
+      "severity": "warn"
+    },
+    {
+      "text": "The real numbers were sampled only as a rational plus a rational multiple of the square root of two, and the complex numbers only with rational real and imaginary parts; neither is the whole number system.",
+      "severity": "warn"
+    },
+    {
+      "text": "All comparisons are exact; there is no tolerance.",
+      "severity": "info"
+    },
+    {
+      "text": "The float64 row is a control experiment: it holds the decimals as approximate binary floating-point numbers, which are not a number system of mathematics, so it cannot be equated with the mathematical conclusions in the other rows.",
+      "severity": "warn"
+    }
+  ],
+  "status": "ok",
+  "status_note": "",
+  "built_at": "2026-12-20T00:00:00Z",
+  "links": [
+    {
+      "rel": "derived_from",
+      "target": "D-001#derived"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-002#derived"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-003#derived"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-004#derived"
+    },
+    {
+      "rel": "derived_from",
+      "target": "D-005#derived"
+    }
+  ]
+}

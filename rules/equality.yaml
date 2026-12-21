@@ -1,0 +1,19 @@
+name: equality
+schema_version: "1.0"
+version: 2
+params:
+  triples_per_domain: 2000
+  seed_base: 20261220
+  comparison: exact
+  tolerance: none
+definitions:
+  violation: "a triple (a, b, c) is a violation when (a+b)+c and a+(b+c) are different under exact comparison"
+  integer_sample: "integers from negative one million to one million, zero and negatives included"
+  decimal_sample: "finite decimals with six fractional digits, from negative one thousand to one thousand, added with exact decimal arithmetic"
+  complex_sample: "complex numbers whose real and imaginary parts are rational numbers, added component by component with exact fractions"
+  real_sample: "numbers of the form a + b*sqrt(2) with rational a and b; sqrt(2) is irrational, so the pair (a, b) identifies the number uniquely"
+  float64_sample: "control only: the same six-digit decimals as decimal_sample, held as IEEE 754 binary64 (double precision) and added with ordinary floating-point addition; this is not a number domain of mathematics"
+  seed: "each domain uses seed_base plus its index (integer 0, decimal 1, complex 2, real 3, float64 4)"
+changes:
+  - {version: 1, date: 2026-12-20, what: "Created before any data was collected"}
+  - {version: 2, date: 2026-12-20, what: "Added float64_sample for the control experiment; the other definitions are unchanged", why: "The first four domains found no counterexample, so a control is needed to show the check can find one"}

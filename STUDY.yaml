@@ -1,0 +1,5 @@
+name: associativity
+title: "Is addition associative across number systems?"
+schema_version: "1.0"
+language: en
+purpose: "A small simulated study used to demonstrate the Paperflow structure and as a validation target. The mathematical answers are already known."

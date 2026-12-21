@@ -1,0 +1,151 @@
+In mathematics, the associative property is a property of some binary operations that rearranging the parentheses in an expression will not change the result. In propositional logic, associativity is a valid rule of replacement for expressions in logical proofs.
+Within an expression containing two or more occurrences in a row of the same associative operator, the order in which the operations are performed does not matter as long as the sequence of the operands is not changed. That is (after rewriting the expression with parentheses and in infix notation if necessary), rearranging the parentheses in such an expression will not change its value. Consider the following equations:
+(2+3)+4=2+(3+4)=92×(3×4)=(2×3)×4=24.
+Even though the parentheses were rearranged on each line, the values of the expressions were not altered. This is always true when performing additions and multiplications of real numbers, since addition and multiplication of real numbers are associative operations.
+Associativity is not the same as commutativity, which addresses whether the order of two operands affects the result. For example, the order does not matter in the multiplication of real numbers, that is, a × b = b × a, so we say that the multiplication of real numbers is a commutative operation. However, operations such as function composition and matrix multiplication are associative, but not (generally) commutative.
+Associative operations are abundant in mathematics; in fact, many algebraic structures (such as semigroups and categories) explicitly require their binary operations to be associative.  However, many important and interesting operations are non-associative; some examples include subtraction, exponentiation, and the vector cross product. In contrast to the theoretical properties of real numbers, the addition of floating point numbers in computer science is not associative, and the choice of how to associate an expression can have a significant effect on rounding error.
+
+
+== Definition ==
+
+Formally, a binary operation ∗ on a set S is called associative if it satisfies the associative law:
+
+(x∗y)∗z=x∗(y∗z), for all x,y,z in S.
+Here, ∗ is used to replace the symbol of the operation, which may be any symbol, and even the absence of symbol (juxtaposition) as for multiplication.
+
+(xy)z=x(yz), for all x,y,z in S.
+The associative law can also be expressed in functional notation thus: (f∘(g∘h))(x)=((f∘g)∘h)(x)
+
+
+== Generalized associative law ==
+
+If a binary operation is associative, repeated application of the operation produces the same result regardless of how valid pairs of parentheses are inserted in the expression. This is called the generalized associative law.
+The number of possible bracketings is just the Catalan number, Cn
+, for n operations on n + 1 values. For instance, a product of 3 operations on 4 elements may be written (ignoring permutations of the arguments), in C3=5 possible ways:
+
+((ab)c)d
+(a(bc))d
+a((bc)d)
+a(b(cd))
+(ab)(cd)
+If the product operation is associative, the generalized associative law says that all these expressions will yield the same result. So unless the expression with omitted parentheses already has a different meaning (see below), the parentheses can be considered unnecessary and "the" product can be written unambiguously as
+
+abcd
+As the number of elements increases, the number of possible ways to insert parentheses grows quickly, but they remain unnecessary for disambiguation.
+An example where this does not work is the logical biconditional ↔. It is associative; thus, A ↔ (B ↔ C) is equivalent to (A ↔ B) ↔ C, but A ↔ B ↔ C most commonly means (A ↔ B) and (B ↔ C), which is not equivalent.
+
+
+== Examples ==
+
+Some examples of associative operations include the following.
+
+
+== Propositional logic ==
+
+
+=== Rule of replacement ===
+In standard truth-functional propositional logic, association, or associativity are two valid rules of replacement. The rules allow one to move parentheses in logical expressions in logical proofs. The rules (using logical connectives  notation) are:
+(P∨(Q∨R))⇔((P∨Q)∨R)
+and
+(P∧(Q∧R))⇔((P∧Q)∧R),
+where "⇔" is a metalogical symbol representing "can be replaced in a proof with".
+
+
+=== Truth functional connectives ===
+Associativity is a property of some logical connectives of truth-functional propositional logic. The following logical equivalences demonstrate that associativity is a property of particular connectives. The following (and their converses, since ↔ is commutative) are truth-functional tautologies.
+
+Associativity of disjunction
+((P∨Q)∨R)↔(P∨(Q∨R))
+Associativity of conjunction
+((P∧Q)∧R)↔(P∧(Q∧R))
+Associativity of equivalence
+((P↔Q)↔R)↔(P↔(Q↔R))
+Joint denial is an example of a truth functional connective that is not associative.
+
+
+== Non-associative operation ==
+A binary operation ∗ on a set S that does not satisfy the associative law is called non-associative. Symbolically,
+(x∗y)∗z≠x∗(y∗z)for some x,y,z∈S.
+For such an operation the order of evaluation does matter. For example:
+
+Subtraction
+(5−3)−2≠5−(3−2)
+Division
+(4/2)/2≠4/(2/2)
+Exponentiation
+2(12)≠(21)2
+Vector cross product
+𝐢×(𝐢×𝐣)=𝐢×𝐤=−𝐣(𝐢×𝐢)×𝐣=𝟎×𝐣=𝟎
+Also although addition is associative for finite sums, it is not associative inside infinite sums (series). For example,
+(1+−1)+(1+−1)+(1+−1)+(1+−1)+(1+−1)+(1+−1)+⋯=0
+whereas
+1+(−1+1)+(−1+1)+(−1+1)+(−1+1)+(−1+1)+(−1+1)+⋯=1.
+Some non-associative operations are fundamental in mathematics. They appear often as the multiplication in structures called non-associative algebras, which have also an addition and a scalar multiplication. Examples are the octonions and Lie algebras. In Lie algebras, the multiplication satisfies Jacobi identity instead of the associative law; this allows abstracting the algebraic nature of infinitesimal transformations.
+Other examples are quasigroup, quasifield, non-associative ring, and commutative non-associative magmas.
+
+
+=== Nonassociativity of floating-point calculation ===
+In mathematics, addition and multiplication of real numbers are associative.  By contrast, in computer science, addition and multiplication of floating point numbers are not associative, as different rounding errors may be introduced when dissimilar-sized values are joined in a different order.
+To illustrate this, consider a floating-point representation with a 4-bit significand:
+
+Even though most computers compute with 24 or 53 bits of significand, this is still an important source of rounding error, and approaches such as the Kahan summation algorithm are ways to minimize the errors. It can be especially problematic in parallel computing.
+
+
+=== Notation for non-associative operations ===
+
+In general, parentheses must be used to indicate the order of evaluation if a non-associative operation appears more than once in an expression (unless the notation specifies the order in another way, like 23/4). However, mathematicians agree on a particular order of evaluation for several common non-associative operations. This is simply a notational convention to avoid parentheses.
+A left-associative operation is a non-associative operation that is conventionally evaluated from left to right, i.e.,
+a∗b∗c=(a∗b)∗ca∗b∗c∗d=((a∗b)∗c)∗da∗b∗c∗d∗e=(((a∗b)∗c)∗d)∗eetc.}for all a,b,c,d,e∈S
+while a right-associative operation is conventionally evaluated from right to left:
+x∗y∗z=x∗(y∗z)w∗x∗y∗z=w∗(x∗(y∗z))v∗w∗x∗y∗z=v∗(w∗(x∗(y∗z)))etc.}for all z,y,x,w,v∈S
+Both left-associative and right-associative operations occur. Left-associative operations include the following:
+
+Subtraction and division of real numbers
+x−y−z=(x−y)−z
+x/y/z=(x/y)/z
+Function application
+(fxy)=((fx)y)
+This notation can be motivated by the currying isomorphism, which enables partial application.
+Right-associative operations include the following:
+
+Exponentiation of real numbers in superscript notation
+xyz=x(yz)Exponentiation is commonly used with brackets or right-associatively because a repeated left-associative exponentiation operation is of little use. Repeated powers would mostly be rewritten with multiplication:
+(xy)z=x(yz)Formatted correctly, the superscript inherently behaves as a set of parentheses; e.g. in the expression 2x+3 the addition is performed before the exponentiation despite there being no explicit parentheses 2(x+3) wrapped around it. Thus given an expression such as xyz, the full exponent yz of the base x is evaluated first. However, in some contexts, especially in handwriting, the difference between xyz=(xy)z, xyz=x(yz) and xyz=x(yz) can be hard to see. In such a case, right-associativity is usually implied.
+Function definition
+ℤ→ℤ→ℤ=ℤ→(ℤ→ℤ)
+x↦y↦x−y=x↦(y↦x−y)Using right-associative notation for these operations can be motivated by the Curry–Howard correspondence and by the currying isomorphism.
+Non-associative operations for which no conventional evaluation order is defined include the following.
+
+Exponentiation of real numbers in infix notation
+(x∧y)∧z≠x∧(y∧z)
+Knuth's up-arrow operators
+a↑↑(b↑↑c)≠(a↑↑b)↑↑c
+a↑↑↑(b↑↑↑c)≠(a↑↑↑b)↑↑↑c
+Taking the cross product of three vectors
+a→×(b→×c→)≠(a→×b→)×c→ for some a→,b→,c→∈ℝ3
+Taking the pairwise average of real numbers
+(x+y)/2+z2≠x+(y+z)/22for all x,y,z∈ℝ with x≠z.
+Taking the relative complement of sets
+(A∖B)∖C≠A∖(B∖C).(Compare material nonimplication in logic.)
+
+
+== History ==
+William Rowan Hamilton seems to have coined the term "associative property" around 1844, a time when he was contemplating the non-associative algebra of the octonions he had learned about from John T. Graves.
+
+
+== Relationship with commutativity in certain special cases ==
+In general, associative operations are not commutative.  However, under certain special conditions, it may be the case that associativity implies commutativity.  Associative operators defined on an interval of the real number line are commutative if they are continuous and injective in both arguments. A consequence is that every continuous, associative operator on two real inputs that is strictly increasing in each of its inputs is commutative.
+
+
+== See also ==
+
+Light's associativity test
+Telescoping series, the use of addition associativity for cancelling terms in an infinite series
+A semigroup is a set with an associative binary operation.
+Commutativity and distributivity are two other frequently discussed properties of binary operations.
+Power associativity, alternativity, flexibility and N-ary associativity are weak forms of associativity.
+Moufang identities also provide a weak form of associativity.
+Associativity equation
+
+
+== References ==

@@ -1,0 +1,35 @@
+id: H-004
+schema_version: "1.0"
+drafted_by: llm
+title: "Addition of real numbers is associative"
+statement: "Associativity of addition also holds for real numbers."
+prediction: "Among triples drawn at random from the real numbers, no triple gives different results under exact comparison."
+lifecycle: registered
+registered_at: 2026-12-20
+basis:
+  - source: S-001
+    role: baseline
+    locator: "text.txt"
+    claim: "The source states associativity of real addition; here it is tested on a sample instead of assumed"
+    quote: "This is always true when performing additions and multiplications of real numbers, since addition and multiplication of real numbers are associative operations."
+data_needs: [D-004]
+expects: [P-001]
+report_slot: R-1
+decision_rule:
+  version: 1
+  frozen_at: 2026-12-20
+  frozen_sha256: ffcd9cd20091a06de31cb203f2c62c948a5f4707250bcb098947d8b7bb9d29b4
+  frozen_by: llm
+  tests:
+    - {id: T1, product: P-001, where: {domain: real}, field: violations, op: "==", value: 0}
+    - {id: T2, product: P-001, where: {domain: real}, field: violations, op: ">", value: 0}
+  support_if: {all: [T1]}
+  refute_if: {any: [T2]}
+changes:
+  - {date: 2026-12-20, what: "Created", why: "Frozen before the data was collected"}
+verdict:
+  status: supported
+  judged_by: llm
+  judged_at: 2026-12-20
+  evidence: [P-001]
+  reasons: "No violating triple was found in the sampled data and the pre-registered support test holds. This is not a proof."

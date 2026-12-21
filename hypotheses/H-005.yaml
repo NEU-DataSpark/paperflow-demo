@@ -1,0 +1,35 @@
+id: H-005
+schema_version: "1.0"
+drafted_by: llm
+title: "Control: addition of 64-bit binary floating-point numbers is associative"
+statement: "Treat the decimals as 64-bit binary floating-point numbers, as a computer holds them, and add them: associativity still holds. This is a control experiment: floating point only approximates the decimals and is not a number system of mathematics."
+prediction: "Among triples drawn at random from the floating-point numbers, no triple gives different results under exact comparison."
+lifecycle: registered
+registered_at: 2026-12-20
+basis:
+  - source: S-003
+    role: counterexample
+    locator: "text.txt"
+    claim: "The source says floating-point addition is not necessarily associative, so a counterexample is expected"
+    quote: "While floating-point addition and multiplication are both commutative (a + b = b + a and a × b = b × a), they are not necessarily associative."
+data_needs: [D-005]
+expects: [P-001]
+report_slot: R-1
+decision_rule:
+  version: 1
+  frozen_at: 2026-12-20
+  frozen_sha256: edde19e95d7527f54c631120709ffa5c3ae96b96ed7592926e74a09b249a9695
+  frozen_by: llm
+  tests:
+    - {id: T1, product: P-001, where: {domain: float64}, field: violations, op: "==", value: 0}
+    - {id: T2, product: P-001, where: {domain: float64}, field: violations, op: ">", value: 0}
+  support_if: {all: [T1]}
+  refute_if: {any: [T2]}
+changes:
+  - {date: 2026-12-20, what: "Created", why: "Added as a control after the first four had no counterexample; the expected outcome is a counterexample, the rule is frozen before the control data was collected"}
+verdict:
+  status: refuted
+  judged_by: llm
+  judged_at: 2026-12-20
+  evidence: [P-001]
+  reasons: "Violating triples were found, which meets the pre-registered refute test."

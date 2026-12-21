@@ -1,0 +1,35 @@
+id: H-003
+schema_version: "1.0"
+drafted_by: llm
+title: "Addition of complex numbers is associative"
+statement: "Associativity of addition also holds for complex numbers."
+prediction: "Among triples drawn at random from the complex numbers, no triple gives different results under exact comparison."
+lifecycle: registered
+registered_at: 2026-12-20
+basis:
+  - source: S-002
+    role: defines_method
+    locator: "text.txt"
+    claim: "Complex addition is defined component by component, which is how the sample is added"
+    quote: "Two complex numbers a=x+yi and b=u+vi are added by separately adding their real and imaginary parts."
+data_needs: [D-003]
+expects: [P-001]
+report_slot: R-1
+decision_rule:
+  version: 1
+  frozen_at: 2026-12-20
+  frozen_sha256: 5986fef210edd818daa8c380f7b9dda1f85a09c0ccd6aa211eb14ee0d31be779
+  frozen_by: llm
+  tests:
+    - {id: T1, product: P-001, where: {domain: complex}, field: violations, op: "==", value: 0}
+    - {id: T2, product: P-001, where: {domain: complex}, field: violations, op: ">", value: 0}
+  support_if: {all: [T1]}
+  refute_if: {any: [T2]}
+changes:
+  - {date: 2026-12-20, what: "Created", why: "Frozen before the data was collected"}
+verdict:
+  status: supported
+  judged_by: llm
+  judged_at: 2026-12-20
+  evidence: [P-001]
+  reasons: "No violating triple was found in the sampled data and the pre-registered support test holds. This is not a proof."

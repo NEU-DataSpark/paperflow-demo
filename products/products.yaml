@@ -1,0 +1,4 @@
+# Declared lineage only. Paperflow does not build products.
+products:
+  - {id: P-001, kind: table, inputs: [D-001, D-002, D-003, D-004, D-005], rules: [equality@2], tests: [H-001, H-002, H-003, H-004, H-005]}
+  - {id: P-002, kind: study-overview, inputs: [], rules: [], tests: [], produced_with: "paperflow graph --format svg"}

@@ -1,0 +1,23 @@
+id: S-003
+schema_version: "1.0"
+type: web
+status: active
+csl:
+  type: webpage
+  title: "Floating-point arithmetic"
+  container-title: "Wikipedia"
+URL: "https://en.wikipedia.org/wiki/Floating-point_arithmetic"
+url: "https://en.wikipedia.org/wiki/Floating-point_arithmetic"
+accessed: 2026-12-20
+copy:
+  file: original.json
+  sha256: "91db1400f0cfa3bbe116ab1a69cb3442c3f504349a5137216f10a1b03858d273"
+  text: text.txt
+  text_sha256: "8b9fd3c33675d29d1e3350abb80e7f0a1d092c204f0eaba1e77551df34735e73"
+license_note: "Text of Wikipedia, CC BY-SA 4.0; the plain-text extract text.txt is a derivative copy, attribute Wikipedia contributors"
+verified:
+  status: unverified
+  by: llm-draft
+  date: 2026-12-20
+  method: quote-check
+tags: [mathematics, algebra]

@@ -1,0 +1,23 @@
+id: S-002
+schema_version: "1.0"
+type: web
+status: active
+csl:
+  type: webpage
+  title: "Complex number"
+  container-title: "Wikipedia"
+URL: "https://en.wikipedia.org/wiki/Complex_number"
+url: "https://en.wikipedia.org/wiki/Complex_number"
+accessed: 2026-12-20
+copy:
+  file: original.json
+  sha256: "ef86db2bda417902d8923027c1bef26ae2b774066ef428c72e2adc5cf753b16b"
+  text: text.txt
+  text_sha256: "7a5584cdf162745ffc08fe4cbffb732db330bee9e151bac2ec3c8ae89bd22465"
+license_note: "Text of Wikipedia, CC BY-SA 4.0; the plain-text extract text.txt is a derivative copy, attribute Wikipedia contributors"
+verified:
+  status: unverified
+  by: llm-draft
+  date: 2026-12-20
+  method: quote-check
+tags: [mathematics, algebra]

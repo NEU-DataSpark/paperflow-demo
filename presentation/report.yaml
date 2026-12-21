@@ -1,0 +1,12 @@
+title: "Is addition associative across number systems?"
+language: en
+sections:
+  - id: R-1
+    title: "Results for four number systems and one control"
+    opening: "No counterexample to associativity of addition was found in the samples of integers, finite decimals, complex numbers and real numbers, but the floating-point control has one."
+    answers: [H-001, H-002, H-003, H-004, H-005]
+    uses: [P-001, P-002]
+    blocks:
+      - {product: P-002, as: image}
+      - {text: "text.md#r-1"}
+      - {product: P-001, as: table}

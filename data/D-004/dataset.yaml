@@ -1,0 +1,28 @@
+id: D-004
+schema_version: "1.0"
+title: "Real-number triples and the results of both addition orders"
+status: active
+serves: [H-004]
+method:
+  protocol: method.md
+  cites: []
+  collect: "python3 tools/generate.py collect --domain real --out data/D-004"
+  params: {triples: 2000, seed: 20261223}
+runs: runs.csv
+collected_at: 2026-12-20
+raw:
+  storage: git
+  readonly: true
+manifest: manifest.json
+tables:
+  - name: summary
+    file: derived/summary.csv
+    key: [domain]
+    columns:
+      - {name: domain, type: string, role: key}
+      - {name: n, type: int, role: measure}
+      - {name: violations, type: int, role: measure}
+      - {name: violation_rate, type: float, role: measure, unit: ratio}
+derive:
+  rules: [equality@2]
+  command: "python3 tools/generate.py derive --domain real --out data/D-004"

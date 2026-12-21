@@ -1,0 +1,40 @@
+id: H-001
+schema_version: "1.0"
+drafted_by: llm
+title: "Addition of integers (including zero and negatives) is associative"
+statement: "Addition of positive integers is known to be associative. Extending the range to all integers, including zero and negatives, associativity still holds."
+prediction: "Among triples drawn at random from the integers, no triple gives different results for adding the first two first and adding the last two first."
+lifecycle: registered
+registered_at: 2026-12-20
+basis:
+  - source: S-001
+    role: motivates
+    locator: "text.txt"
+    claim: "The source states what associativity means; it motivates asking whether it extends beyond positive integers"
+    quote: "rearranging the parentheses in such an expression will not change its value"
+  - source: S-001
+    role: counterexample
+    locator: "text.txt"
+    claim: "Associativity is not automatic: subtraction is not associative, so extending the domain needs checking"
+    quote: "many important and interesting operations are non-associative; some examples include subtraction, exponentiation, and the vector cross product"
+data_needs: [D-001]
+expects: [P-001]
+report_slot: R-1
+decision_rule:
+  version: 1
+  frozen_at: 2026-12-20
+  frozen_sha256: 461aa3f35ed50ca758eedeacf898314b45ef431b565c71fd42c244cb23305e27
+  frozen_by: llm
+  tests:
+    - {id: T1, product: P-001, where: {domain: integer}, field: violations, op: "==", value: 0}
+    - {id: T2, product: P-001, where: {domain: integer}, field: violations, op: ">", value: 0}
+  support_if: {all: [T1]}
+  refute_if: {any: [T2]}
+changes:
+  - {date: 2026-12-20, what: "Created", why: "Frozen before the data was collected"}
+verdict:
+  status: supported
+  judged_by: llm
+  judged_at: 2026-12-20
+  evidence: [P-001]
+  reasons: "No violating triple was found in the sampled data and the pre-registered support test holds. This is not a proof."

@@ -1,0 +1,7 @@
+## r-1
+
+Addition of positive integers is known to be associative ({{cite:S-001}}). This study draws {{cell:P-001#integer@n}} random triples in each of four number systems and uses exact arithmetic to compare adding the first two numbers first with adding the last two first. The number of counterexamples is {{cell:P-001#integer@violations}} for the integers, {{cell:P-001#decimal@violations}} for the finite decimals, {{cell:P-001#complex@violations}} for the complex numbers (added by real and imaginary part, {{cite:S-002}}) and {{cell:P-001#real@violations}} for the real numbers.
+
+The first four hypotheses found no counterexample. As a control, the same decimals were held as sixty-four-bit binary floating-point numbers ({{cite:S-003}}). That gives {{cell:P-001#float64@violations}} counterexamples, {{cell:P-001#float64@violation_rate}} of the triples. This shows that the check can find a failure of associativity, so the zeros above are not because the method cannot see counterexamples.
+
+The first four results only say that no counterexample was found in the range sampled. They are not proofs: the real and complex samples cover only the numbers that can be represented exactly. These results are already known in mathematics. The purpose here is to demonstrate the whole record chain from hypothesis to presentation, where every number traces back to the data, the rule and the hypothesis.

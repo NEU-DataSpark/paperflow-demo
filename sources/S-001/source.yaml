@@ -1,0 +1,23 @@
+id: S-001
+schema_version: "1.0"
+type: web
+status: active
+csl:
+  type: webpage
+  title: "Associative property"
+  container-title: "Wikipedia"
+URL: "https://en.wikipedia.org/wiki/Associative_property"
+url: "https://en.wikipedia.org/wiki/Associative_property"
+accessed: 2026-12-20
+copy:
+  file: original.json
+  sha256: "d5cd06eedf120550ca3748cd7450abb2e2323faec0dad171524e6fe1f47ae6c5"
+  text: text.txt
+  text_sha256: "54db0f8dc613392a2fd5416ee35111e5c60a84677935221988bee065733c6aba"
+license_note: "Text of Wikipedia, CC BY-SA 4.0; the plain-text extract text.txt is a derivative copy, attribute Wikipedia contributors"
+verified:
+  status: unverified
+  by: llm-draft
+  date: 2026-12-20
+  method: quote-check
+tags: [mathematics, algebra]
