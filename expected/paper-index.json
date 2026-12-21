@@ -1,0 +1,182 @@
+{
+  "paper": {
+    "name": "associativity-paper",
+    "title": "Is addition associative across number systems? A worked example",
+    "language": "en",
+    "venue": "Example only",
+    "snapshot": "v1"
+  },
+  "sections": [
+    {
+      "id": "PS-1",
+      "title": "Introduction",
+      "kind": "introduction",
+      "answers": [],
+      "content": {
+        "type": "own",
+        "file": "text.md",
+        "anchor": "ps-1"
+      },
+      "products": [],
+      "sources": [
+        {
+          "ref": "assoc:S-001",
+          "record": "../../sources/S-001/source.yaml"
+        }
+      ]
+    },
+    {
+      "id": "PS-2",
+      "title": "Results",
+      "kind": "results",
+      "answers": [
+        "assoc:H-001",
+        "assoc:H-002",
+        "assoc:H-003",
+        "assoc:H-004",
+        "assoc:H-005"
+      ],
+      "content": {
+        "type": "report",
+        "ref": "assoc:R-1",
+        "record": "../../presentation/report.yaml",
+        "texts": [
+          {
+            "file": "../../presentation/text.md",
+            "anchor": "r-1"
+          }
+        ]
+      },
+      "products": [
+        {
+          "ref": "assoc:P-001",
+          "as": "table",
+          "record": "../../products/P-001/product.json",
+          "files": [
+            {
+              "role": "data",
+              "path": "../../products/P-001/data.csv",
+              "sha256": "3c36858490d96e4a6337c97395ce726ec894daa3072cd1b743943fa0b05b7e9a"
+            }
+          ]
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "PS-3",
+      "title": "Discussion",
+      "kind": "discussion",
+      "answers": [
+        "assoc:H-004",
+        "assoc:H-005"
+      ],
+      "content": {
+        "type": "own",
+        "file": "text.md",
+        "anchor": "ps-3"
+      },
+      "products": [
+        {
+          "ref": "assoc:P-001",
+          "record": "../../products/P-001/product.json",
+          "files": [
+            {
+              "role": "data",
+              "path": "../../products/P-001/data.csv",
+              "sha256": "3c36858490d96e4a6337c97395ce726ec894daa3072cd1b743943fa0b05b7e9a"
+            }
+          ]
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "PS-4",
+      "title": "Limitations",
+      "kind": "limitations",
+      "answers": [],
+      "content": {
+        "type": "own",
+        "file": "text.md",
+        "anchor": "ps-4"
+      },
+      "products": [
+        {
+          "ref": "assoc:P-001",
+          "record": "../../products/P-001/product.json",
+          "files": [
+            {
+              "role": "data",
+              "path": "../../products/P-001/data.csv",
+              "sha256": "3c36858490d96e4a6337c97395ce726ec894daa3072cd1b743943fa0b05b7e9a"
+            }
+          ]
+        }
+      ],
+      "sources": []
+    }
+  ],
+  "appendix": {
+    "datasets": [
+      {
+        "ref": "assoc:D-001",
+        "record": "../../data/D-001/dataset.yaml",
+        "manifest": "../../data/D-001/manifest.json"
+      },
+      {
+        "ref": "assoc:D-002",
+        "record": "../../data/D-002/dataset.yaml",
+        "manifest": "../../data/D-002/manifest.json"
+      },
+      {
+        "ref": "assoc:D-003",
+        "record": "../../data/D-003/dataset.yaml",
+        "manifest": "../../data/D-003/manifest.json"
+      },
+      {
+        "ref": "assoc:D-004",
+        "record": "../../data/D-004/dataset.yaml",
+        "manifest": "../../data/D-004/manifest.json"
+      },
+      {
+        "ref": "assoc:D-005",
+        "record": "../../data/D-005/dataset.yaml",
+        "manifest": "../../data/D-005/manifest.json"
+      }
+    ],
+    "rules": [
+      {
+        "ref": "assoc:equality",
+        "record": "../../rules/equality.yaml"
+      }
+    ],
+    "verdicts": [
+      {
+        "ref": "assoc:H-001",
+        "status": "supported",
+        "record": "../../hypotheses/H-001.yaml"
+      },
+      {
+        "ref": "assoc:H-002",
+        "status": "supported",
+        "record": "../../hypotheses/H-002.yaml"
+      },
+      {
+        "ref": "assoc:H-003",
+        "status": "supported",
+        "record": "../../hypotheses/H-003.yaml"
+      },
+      {
+        "ref": "assoc:H-004",
+        "status": "supported",
+        "record": "../../hypotheses/H-004.yaml"
+      },
+      {
+        "ref": "assoc:H-005",
+        "status": "refuted",
+        "record": "../../hypotheses/H-005.yaml"
+      }
+    ]
+  }
+}

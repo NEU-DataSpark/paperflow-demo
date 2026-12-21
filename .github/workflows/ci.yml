@@ -74,3 +74,14 @@ jobs:
       - name: Verify the recorded hashes
         working-directory: paperflow
         run: node dist/cli.mjs verify ../paperflow-demo
+
+      # The example paper reads this study and never changes it. It must have no errors, and its export index must be the one in expected/.
+      - name: Validate the example paper
+        working-directory: paperflow
+        run: node dist/cli.mjs paper validate ../paperflow-demo/papers/associativity
+
+      - name: Export index matches expected/paper-index.json
+        working-directory: paperflow
+        run: |
+          node dist/cli.mjs paper export ../paperflow-demo/papers/associativity --out "$RUNNER_TEMP/paper-index.json"
+          diff "$RUNNER_TEMP/paper-index.json" ../paperflow-demo/expected/paper-index.json

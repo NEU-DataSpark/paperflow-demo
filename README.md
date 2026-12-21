@@ -5,11 +5,13 @@ A demonstration repository for Paperflow. It shows how a research study is laid 
 ## Contents
 
 - The repository root is one small simulated study (`STUDY.yaml`, `sources/`, `rules/`, `data/`, `hypotheses/`, `products/`, `presentation/`, `tools/`). It tests whether addition is associative in the integers, finite decimals, complex numbers and real numbers, with a floating-point control to show that the check can find a counterexample. It has five hypotheses (`H-001` to `H-005`; `H-005` is the control with 64-bit floating-point numbers and is expected to be refuted), five datasets (`D-001` to `D-005`), one rule, one product (`P-001`, the results table) and one report section, which together show the whole record chain "hypothesis → data → product → presentation". The mathematical answers are already known; the point is to demonstrate the structure.
+- `papers/associativity/`: an example paper over this study, showing the paper flow (UC-3 in the Paperflow repository). It has its own root (`PAPER.yaml`) and reads the study as `assoc` without changing it. It selects all five hypotheses, the refuted control among them, takes the study's report section as its Results section, and has three sections of its own text. `paperflow paper validate papers/associativity` reports only the study's own `W-UNVERIFIED` for the three sources.
 - No overview image is kept in the study. A viewer such as [Paperflow Viewer](https://github.com/NEU-DataSpark/paperflow-viewer) draws the lineage diagram from the records, and `paperflow graph --format svg` can still draw one on request.
 - `expected/`: what Paperflow should produce for this study. CI compares it with the actual output of the commands:
   - `validate.yaml`: the result of `paperflow validate`. The verdicts in it are only the `verdict` records already in the hypothesis files, written by the LLM that judged them. Paperflow does not compute verdicts; it only checks the form of the record and the evidence it cites.
   - `README.md`: the study overview that `paperflow readme` generates from the existing data.
   - `graph.mmd`: the complete relationship graph of all objects (Mermaid).
+  - `paper-index.json`: the export index of the example paper (`paperflow paper export`). It holds locations and hashes only; no typesetting is done in this repository.
 
 `.github/workflows/ci.yml` checks this study with the Paperflow CLI: it checks out `NEU-DataSpark/paperflow` next to the study, builds it, and runs `validate`, `readme --check` and `verify` against the study, comparing with `expected/`.
 

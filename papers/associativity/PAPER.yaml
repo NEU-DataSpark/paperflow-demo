@@ -1,0 +1,7 @@
+name: associativity-paper
+title: Is addition associative across number systems? A worked example
+schema_version: "1.0"
+language: en
+venue: Example only
+studies:
+  assoc: ../..

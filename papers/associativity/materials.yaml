@@ -1,0 +1,36 @@
+schema_version: '1.0'
+items:
+- ref: assoc:H-001
+  role: claim
+- ref: assoc:H-002
+  role: claim
+- ref: assoc:H-003
+  role: claim
+- ref: assoc:H-004
+  role: claim
+- ref: assoc:H-005
+  role: claim
+  note: 'The control: it is refuted, and that is what makes the other four results readable.'
+- ref: assoc:D-001
+  role: evidence
+- ref: assoc:D-002
+  role: evidence
+- ref: assoc:D-003
+  role: evidence
+- ref: assoc:D-004
+  role: evidence
+- ref: assoc:D-005
+  role: evidence
+- ref: assoc:P-001
+  role: evidence
+- ref: assoc:R-1
+  role: evidence
+- ref: assoc:equality
+  role: method
+  note: The decision rule, frozen before the data.
+- ref: assoc:S-001
+  role: background
+- ref: assoc:S-002
+  role: method
+- ref: assoc:S-003
+  role: method

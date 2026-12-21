@@ -1,0 +1,33 @@
+schema_version: '1.0'
+sections:
+- id: PS-1
+  title: Introduction
+  kind: introduction
+  text: text.md#ps-1
+  uses:
+  - assoc:S-001
+- id: PS-2
+  title: Results
+  kind: results
+  from: assoc:R-1
+  answers:
+  - assoc:H-001
+  - assoc:H-002
+  - assoc:H-003
+  - assoc:H-004
+  - assoc:H-005
+- id: PS-3
+  title: Discussion
+  kind: discussion
+  text: text.md#ps-3
+  answers:
+  - assoc:H-004
+  - assoc:H-005
+  uses:
+  - assoc:P-001
+- id: PS-4
+  title: Limitations
+  kind: limitations
+  text: text.md#ps-4
+  uses:
+  - assoc:P-001

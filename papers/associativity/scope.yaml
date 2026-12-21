@@ -1,0 +1,14 @@
+schema_version: '1.0'
+main_claim: Addition is associative in the integers, finite decimals, complex numbers and real numbers as far as exact sampling can show, and a floating-point control shows that the check can fail.
+selected:
+- ref: assoc:H-001
+  role: result
+- ref: assoc:H-002
+  role: result
+- ref: assoc:H-003
+  role: result
+- ref: assoc:H-004
+  role: result
+- ref: assoc:H-005
+  role: result
+excluded: []
