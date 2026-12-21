@@ -25,6 +25,7 @@ decision_rule:
   frozen_at: 2026-12-20
   frozen_sha256: 461aa3f35ed50ca758eedeacf898314b45ef431b565c71fd42c244cb23305e27
   frozen_by: llm
+  frozen_version: 1
   tests:
     - {id: T1, product: P-001, where: {domain: integer}, field: violations, op: "==", value: 0}
     - {id: T2, product: P-001, where: {domain: integer}, field: violations, op: ">", value: 0}

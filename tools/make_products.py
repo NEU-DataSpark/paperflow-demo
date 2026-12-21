@@ -2,7 +2,8 @@
 """Seal the demo study: write dataset manifests, the product table and its envelope.
 
 Paperflow does not run this and does not care how products are made; the script is kept
-so the hashes in `product.json` can be reproduced.
+so the hashes in `product.json` can be reproduced. `paperflow manifest D-001` and
+`paperflow seal P-001` fill in the same hashes without Python.
 
     python3 tools/make_products.py        # from the study root
 """
@@ -25,6 +26,16 @@ def sha256_file(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def rule_hash(rule):
+    """Hash of a rule as products record it: only version, params and definitions, as canonical JSON (RFC 8785).
+
+    `cites` and `changes` are left out, so adding a citation does not make products stale.
+    """
+    content = {"version": rule["version"], "params": rule.get("params") or {}, "definitions": rule.get("definitions") or {}}
+    text = json.dumps(content, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def dir_hash(base, rels):
     text = "".join(f"{r}\0{sha256_file(base / r)}\n" for r in sorted(rels))
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -42,6 +53,7 @@ def write_manifest(dataset):
 
 
 def main():
+    equality = yaml.safe_load((ROOT / "rules" / "equality.yaml").read_text(encoding="utf-8"))
     hashes = {d: write_manifest(d) for _, d, _, _ in DOMAINS}
     rows = []
     for domain, d, label, space in DOMAINS:
@@ -59,7 +71,7 @@ def main():
         "question": "In each number system, do random triples always give the same result when the first two are added first and when the last two are added first?",
         "tests": ["H-001", "H-002", "H-003", "H-004", "H-005"],
         "inputs": [{"ref": d, "sha256": hashes[d]} for _, d, _, _ in DOMAINS],
-        "rules": [{"name": "equality", "version": yaml.safe_load((ROOT / "rules" / "equality.yaml").read_text(encoding="utf-8"))["version"], "sha256": sha256_file(ROOT / "rules" / "equality.yaml")}],
+        "rules": [{"name": "equality", "version": equality["version"], "sha256": rule_hash(equality)}],
         "code": {"path": "tools/make_products.py", "commit": None, "sha256": sha256_file(Path(__file__))},
         "params": {},
         "outputs": [{"role": "data", "path": "data.csv", "sha256": sha256_file(pdir / "data.csv")}],

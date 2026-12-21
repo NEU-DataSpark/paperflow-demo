@@ -9,5 +9,5 @@ This repository is a small simulated study used to demonstrate the Paperflow str
 ## Rules
 
 - Paperflow does not build products. The scripts in `tools/` are only this demo's own way of producing data and products.
-- Keep this repository valid: after changing data, rules or hypotheses, regenerate the product envelopes and hashes and the files in `expected/`.
+- Keep this repository valid: after changing data, rules or hypotheses, regenerate the product envelopes and hashes (`paperflow manifest <dataset-id>`, `paperflow seal <product-id>`, or `tools/make_products.py`) and the files in `expected/`. When a hypothesis rule is frozen again, `paperflow freeze` needs a higher `version` and a `changes` entry with that `version`.
 - This repository is a child repository of the NEU-DataSpark monorepo. Commit inside this repository, never in the root repository.

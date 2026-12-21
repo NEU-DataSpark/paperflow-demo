@@ -11,11 +11,13 @@ A demonstration repository for Paperflow. It shows how a research study is laid 
   - `README.md`: the study overview that `paperflow readme` generates from the existing data. It embeds the overview diagram `products/P-002/overview.svg`.
   - `graph.mmd`: the complete relationship graph of all objects (Mermaid).
 
+`.github/workflows/ci.yml` checks this study with the Paperflow CLI: it checks out `NEU-DataSpark/paperflow` next to the study, builds it, and runs `validate`, `graph --check` and `readme --check` against the study, comparing with `expected/`.
+
 The test fixtures with deliberate mistakes are not here. They are in the Paperflow repository under `tests/fixtures/`.
 
 ## Layout
 
-The structure of the object files is described in the Paperflow research structure spec. The scripts in `tools/` are only this demo's own way of producing its data and products. Paperflow does not run them and does not care how products are produced.
+The structure of the object files is described in the Paperflow research structure spec. The scripts in `tools/` are only this demo's own way of producing its data and products. Paperflow does not run them and does not care how products are produced. The hashes in the dataset manifests and in the product envelopes can also be written without Python: `paperflow manifest D-001` and `paperflow seal P-001` give the same files. A rule is hashed over its `version`, `params` and `definitions` only, so adding a citation to `rules/equality.yaml` does not make the products stale.
 
 ## License
 

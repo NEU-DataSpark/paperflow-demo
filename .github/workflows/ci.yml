@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    # Checks this study with the Paperflow CLI and compares the results with `expected/`.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: paperflow-demo
+
+      # The CLI lives in its own repository. It is checked out next to the study and built here.
+      - uses: actions/checkout@v7
+        with:
+          repository: NEU-DataSpark/paperflow
+          path: paperflow
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: paperflow/package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+          cache-dependency-path: paperflow/pnpm-lock.yaml
+
+      - name: Install the CLI
+        working-directory: paperflow
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the CLI
+        working-directory: paperflow
+        run: pnpm build
+
+      # `validate` must report no errors and exactly the warnings recorded in expected/validate.yaml.
+      - name: Validate (compare with expected/validate.yaml)
+        working-directory: paperflow
+        run: |
+          node dist/cli.mjs validate ../paperflow-demo --json --no-registry > "$RUNNER_TEMP/validate.json"
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs"
+            import { parse } from "yaml"
+            const actual = JSON.parse(readFileSync(process.env.RUNNER_TEMP + "/validate.json", "utf8")).issues
+            const expected = parse(readFileSync("../paperflow-demo/expected/validate.yaml", "utf8"))
+            const errors = actual.filter((i) => i.severity === "error")
+            const group = (items) => Object.fromEntries([...Map.groupBy(items, (i) => i.code)].map(([code, list]) => [code, list.map((i) => i.id).sort()]).sort(([a], [b]) => (a < b ? -1 : 1)))
+            const got = group(actual.filter((i) => i.severity === "warning"))
+            const want = Object.fromEntries(expected.warnings.map((w) => [w.code, [...w.objects].sort()]).sort(([a], [b]) => (a < b ? -1 : 1)))
+            if (errors.length > 0 || JSON.stringify(got) !== JSON.stringify(want) || expected.errors.length > 0) {
+              console.error("validate does not match expected/validate.yaml")
+              console.error(JSON.stringify({ errors, got, want }, null, 2))
+              process.exit(1)
+            }
+            console.log("validate matches expected/validate.yaml")
+          '
+
+      - name: Graph is up to date (products/P-002/overview.svg)
+        working-directory: paperflow
+        run: node dist/cli.mjs graph ../paperflow-demo --format svg --check
+
+      - name: README and graph.mmd match expected/
+        working-directory: paperflow
+        run: node dist/cli.mjs readme ../paperflow-demo --out-dir ../paperflow-demo/expected --check

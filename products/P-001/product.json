@@ -37,13 +37,13 @@
     {
       "name": "equality",
       "version": 2,
-      "sha256": "627921396c213142c366a0c580f22aa1a3e844d251aa07145d4dc0a481fc1adf"
+      "sha256": "8987faa3d5a2c73e67b06bd7204356e69ca7e6ea8f629241babaf6626682d0be"
     }
   ],
   "code": {
     "path": "tools/make_products.py",
     "commit": null,
-    "sha256": "c56e41194eeebfb5975761665439158627f130894cef9aaa6fd45177e4ee45d0"
+    "sha256": "848829b4c6f7e568d76265e3f95f45779ca1bd6f190063f451e662d1f8983e31"
   },
   "params": {},
   "outputs": [
