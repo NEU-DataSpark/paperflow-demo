@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seal the demo study: write dataset manifests, the product table and its envelope.
+"""Seal the demo study: write dataset manifests, the product tables and their envelopes.
 
 Paperflow does not run this and does not care how products are made; the script is kept
 so the hashes in `product.json` can be reproduced. `paperflow manifest D-001` and
@@ -54,7 +54,8 @@ def write_manifest(dataset):
 
 def main():
     equality = yaml.safe_load((ROOT / "rules" / "equality.yaml").read_text(encoding="utf-8"))
-    hashes = {d: write_manifest(d) for _, d, _, _ in DOMAINS}
+    deviation = yaml.safe_load((ROOT / "rules" / "deviation.yaml").read_text(encoding="utf-8"))
+    hashes = {d: write_manifest(d) for d in [d for _, d, _, _ in DOMAINS] + ["D-006"]}
     rows = []
     for domain, d, label, space in DOMAINS:
         s = next(csv.DictReader(open(ROOT / "data" / d / "derived" / "summary.csv", encoding="utf-8")))
@@ -69,6 +70,7 @@ def main():
         "id": "P-001", "schema_version": "1.0", "kind": "table",
         "title": "Associativity check results by number system",
         "question": "In each number system, do random triples always give the same result when the first two are added first and when the last two are added first?",
+        "answers": ["Q-001", "Q-002", "Q-003", "Q-004", "Q-005"],
         "tests": ["H-001", "H-002", "H-003", "H-004", "H-005"],
         "inputs": [{"ref": d, "sha256": hashes[d]} for _, d, _, _ in DOMAINS],
         "rules": [{"name": "equality", "version": equality["version"], "sha256": rule_hash(equality)}],
@@ -90,6 +92,47 @@ def main():
             {"text": "The float64 row is a control experiment: it holds the decimals as approximate binary floating-point numbers, which are not a number system of mathematics, so it cannot be equated with the mathematical conclusions in the other rows.", "severity": "warn"}],
         "status": "ok", "status_note": "", "built_at": "2026-12-20T00:00:00Z",
         "links": [{"rel": "derived_from", "target": f"{d}#derived"} for _, d, _, _ in DOMAINS],
+    }
+    (pdir / "product.json").write_text(json.dumps(env, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    make_control_product(equality, deviation, hashes)
+
+
+def make_control_product(equality, deviation, hashes):
+    """P-002 puts the results of two questions side by side: how often the addition orders differ (Q-005, from D-005) and how large the differences are (Q-006, from D-006)."""
+    how_often = next(csv.DictReader(open(ROOT / "data" / "D-005" / "derived" / "summary.csv", encoding="utf-8")))
+    how_large = next(csv.DictReader(open(ROOT / "data" / "D-006" / "derived" / "summary.csv", encoding="utf-8")))
+    pdir = ROOT / "products" / "P-002"
+    pdir.mkdir(parents=True, exist_ok=True)
+    with open(pdir / "data.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["domain", "n", "violations", "violation_rate", "max_abs_diff", "max_rel_diff"])
+        w.writerow(["float64", how_often["n"], how_often["violations"], how_often["violation_rate"], how_large["max_abs_diff"], how_large["max_rel_diff"]])
+    env = {
+        "id": "P-002", "schema_version": "1.0", "kind": "table",
+        "title": "Floating-point control: how often the addition orders differ and by how much",
+        "question": "For 64-bit floating-point triples, how often do the two addition orders give different results, and how large is the largest difference compared with the size of the numbers?",
+        "answers": ["Q-005", "Q-006"],
+        "tests": ["H-005"],
+        "inputs": [{"ref": d, "sha256": hashes[d]} for d in ("D-005", "D-006")],
+        "rules": [{"name": "equality", "version": equality["version"], "sha256": rule_hash(equality)},
+                  {"name": "deviation", "version": deviation["version"], "sha256": rule_hash(deviation)}],
+        "code": {"path": "tools/make_products.py", "commit": None, "sha256": sha256_file(Path(__file__))},
+        "params": {},
+        "outputs": [{"role": "data", "path": "data.csv", "sha256": sha256_file(pdir / "data.csv")}],
+        "key": ["domain"],
+        "columns": [
+            {"name": "domain", "role": "key", "type": "string", "label": "Number system"},
+            {"name": "n", "role": "measure", "type": "int", "label": "Triples sampled"},
+            {"name": "violations", "role": "measure", "type": "int", "label": "Counterexamples (Q-005, from D-005)"},
+            {"name": "violation_rate", "role": "measure", "type": "float", "unit": "ratio", "format": "0.0%", "label": "Counterexample rate (Q-005, from D-005)"},
+            {"name": "max_abs_diff", "role": "measure", "type": "float", "label": "Largest absolute difference (Q-006, from D-006)"},
+            {"name": "max_rel_diff", "role": "measure", "type": "float", "unit": "ratio", "label": "Largest relative difference (Q-006, from D-006)"}],
+        "limits": [
+            {"text": "The two questions are answered from the same sample of triples (D-006 is derived from D-005), so they are not independent evidence: a different sample could change both.", "severity": "warn"},
+            {"text": "The relative difference is measured against the largest operand, not against the exact sum, so it says how large the error is compared with the numbers added, not compared with the result.", "severity": "info"},
+            {"text": "This is a control experiment on binary floating point, which is not a number system of mathematics.", "severity": "warn"}],
+        "status": "ok", "status_note": "", "built_at": "2026-12-20T00:00:00Z",
+        "links": [{"rel": "derived_from", "target": f"{d}#derived"} for d in ("D-005", "D-006")],
     }
     (pdir / "product.json").write_text(json.dumps(env, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

@@ -6,8 +6,11 @@ arithmetic, and compare the two results exactly (no tolerance).
 
     python3 tools/generate.py collect --domain integer --out data/D-001
     python3 tools/generate.py derive  --domain integer --out data/D-001
+    python3 tools/generate.py deviation --domain float64 --source data/D-005 --out data/D-006
 
 `collect` writes raw/triples.csv, `derive` writes derived/summary.csv from it.
+`deviation` is a second study of the same raw triples: it reads the triples of another dataset (`--source`)
+and writes derived/summary.csv with how large the differences are, as defined in rules/deviation.yaml.
 Parameters (sample size, seed) come from rules/equality.yaml.
 """
 import argparse
@@ -101,10 +104,35 @@ def derive(domain, out):
         w.writerow([domain, n, violations, f"{violations / n:.6f}".rstrip("0").rstrip(".") if violations else "0"])
 
 
+def deviation(domain, source, out):
+    """How large the differences are. Only for the float64 control, where the operands are plain numbers.
+
+    abs_diff is |lhs - rhs|; rel_diff is abs_diff divided by the largest operand magnitude (rules/deviation.yaml).
+    """
+    rows = list(csv.DictReader(open(Path(source) / "raw" / "triples.csv", encoding="utf-8")))
+    abs_diffs, rel_diffs = [], []
+    for r in rows:
+        a, b, c = float(r["a"]), float(r["b"]), float(r["c"])
+        diff = abs(float(r["lhs"]) - float(r["rhs"]))
+        abs_diffs.append(diff)
+        rel_diffs.append(diff / max(abs(a), abs(b), abs(c)))
+    differing = sum(1 for d in abs_diffs if d > 0)
+    path = Path(out) / "derived" / "summary.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["domain", "n", "differing", "max_abs_diff", "max_rel_diff"])
+        w.writerow([domain, len(rows), differing, f"{max(abs_diffs):.3e}", f"{max(rel_diffs):.3e}"])
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["collect", "derive"])
+    ap.add_argument("step", choices=["collect", "derive", "deviation"])
     ap.add_argument("--domain", required=True, choices=DOMAINS)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--source", help="dataset whose raw triples `deviation` reads")
     a = ap.parse_args()
-    (collect if a.step == "collect" else derive)(a.domain, a.out)
+    if a.step == "deviation":
+        deviation(a.domain, a.source, a.out)
+    else:
+        (collect if a.step == "collect" else derive)(a.domain, a.out)
