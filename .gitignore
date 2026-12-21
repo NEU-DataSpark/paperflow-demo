@@ -1,3 +1,4 @@
 dist/
 registry.json
 __pycache__/
+.paperflow/
