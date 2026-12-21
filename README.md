@@ -11,9 +11,7 @@ A demonstration repository for Paperflow. It shows how a research study is laid 
   - `README.md`: the study overview that `paperflow readme` generates from the existing data. It embeds the overview diagram `products/P-002/overview.svg`.
   - `graph.mmd`: the complete relationship graph of all objects (Mermaid).
 
-`.github/workflows/ci.yml` checks this study with the Paperflow CLI: it checks out `NEU-DataSpark/paperflow` next to the study, builds it, and runs `validate`, `graph --check` and `readme --check` against the study, comparing with `expected/`.
-
-`.github/workflows/presentation.yml` validates the study, verifies its recorded hashes and renders the presentation page `index.html` with `paperflow render`, uploading it as a workflow artifact. The page is not committed.
+`.github/workflows/ci.yml` checks this study with the Paperflow CLI: it checks out `NEU-DataSpark/paperflow` next to the study, builds it, and runs `validate`, `graph --check`, `readme --check` and `verify` against the study, comparing with `expected/`.
 
 The test fixtures with deliberate mistakes are not here. They are in the Paperflow repository under `tests/fixtures/`.
 

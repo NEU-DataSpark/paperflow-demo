@@ -1,8 +1,8 @@
 # Read this study in a browser with Paperflow Viewer.
 #   docker compose up --build        then open http://localhost:8080
 #   VIEWER_PORT=9000 docker compose up --build
-# The viewer renders the study mounted at /study with `paperflow render` and serves the page. A study with errors is refused and the
-# container stops with the list of errors. After editing the study, run `docker compose restart viewer` to render it again.
+# The viewer reads the study mounted at /study with the Paperflow CLI and serves it as a documentation site. It follows the study: after
+# you edit a file the open page reloads, so no restart is needed. It never writes to the study.
 # The image is built from the viewer repository. Once ghcr.io/neu-dataspark/paperflow-viewer is public you can use it instead:
 # replace `build` with `image: ghcr.io/neu-dataspark/paperflow-viewer:edge`.
 services:
