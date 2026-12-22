@@ -3,3 +3,5 @@ title: "Is addition associative across number systems?"
 schema_version: "1.0"
 language: en
 purpose: "A small simulated study used to demonstrate the Paperflow structure and as a validation target. The mathematical answers are already known."
+# The team file, relative to this folder. A study without it keeps free-text actors.
+team: team/TEAM.yaml

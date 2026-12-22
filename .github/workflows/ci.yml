@@ -71,6 +71,10 @@ jobs:
         working-directory: paperflow
         run: node dist/cli.mjs readme ../paperflow-demo --out-dir ../paperflow-demo/expected --check
 
+      - name: Gantt chart matches expected/schedule.mmd
+        working-directory: paperflow
+        run: node dist/cli.mjs graph ../paperflow-demo --format gantt --out ../paperflow-demo/expected/schedule.mmd --check
+
       - name: Verify the recorded hashes
         working-directory: paperflow
         run: node dist/cli.mjs verify ../paperflow-demo
