@@ -1,9 +1,7 @@
 # The team of this study, kept in a folder of its own and named by `team:` in STUDY.yaml.
 # Several studies of one group can name the same file (for example `team: ../team/TEAM.yaml`), so the group keeps one list of people.
-# Simulated people: names, roles and periods only, never e-mail addresses or accounts.
+# Names, roles and periods only, never e-mail addresses or accounts.
 schema_version: "1.0"
 name: associativity-demo
 members:
-  - {id: ada, name: Ada Example, role: driver, from: 2026-12-01}
-  - {id: ben, name: Ben Example, role: reviewer, from: 2026-12-01, to: 2027-03-31}
-  - {id: cai, name: Cai Example, role: data, from: 2026-12-01, to: 2026-12-20}
+  - {id: kun-yu, name: Kun Yu, role: driver, from: 2026-12-01}

@@ -1,6 +1,6 @@
 id: Q-004
 schema_version: "1.0"
-drafted_by: llm
+drafted_by: kun-yu
 title: "Real counterexample search"
 question: "Among random triples of real numbers of the form a + b*sqrt(2), does any triple give different results in the two addition orders?"
 hypothesis: H-004

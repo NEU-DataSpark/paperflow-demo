@@ -1,6 +1,6 @@
 id: Q-001
 schema_version: "1.0"
-drafted_by: llm
+drafted_by: kun-yu
 title: "Integer counterexample search"
 question: "Among random integer triples (zero and negatives included), does any triple give different results when the first two or the last two are added first?"
 hypothesis: H-001

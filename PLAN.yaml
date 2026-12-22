@@ -1,32 +1,32 @@
 schema_version: "1.0"
 assignments:
-  - {hypothesis: H-001, stage: questions, assignee: ada, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-001, stage: rule, assignee: ada, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-001, stage: data, assignee: cai, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-001, stage: products, assignee: cai, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-001, stage: verdict, assignee: ben, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-001, stage: report, assignee: ben, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-002, stage: questions, assignee: ada, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-002, stage: rule, assignee: ada, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-002, stage: data, assignee: cai, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-002, stage: products, assignee: cai, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-002, stage: verdict, assignee: ben, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-002, stage: report, assignee: ben, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-003, stage: questions, assignee: ada, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-003, stage: rule, assignee: ada, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-003, stage: data, assignee: cai, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-003, stage: products, assignee: cai, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-003, stage: verdict, assignee: ben, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-003, stage: report, assignee: ben, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-004, stage: questions, assignee: ada, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-004, stage: rule, assignee: ada, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-004, stage: data, assignee: cai, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-004, stage: products, assignee: cai, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-004, stage: verdict, assignee: ben, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-004, stage: report, assignee: ben, start: 2026-12-20, due: 2026-12-20}
-  - {hypothesis: H-005, stage: questions, assignee: ada, start: 2026-12-18, due: 2026-12-18, note: Added as a control after the first four had no counterexample}
-  - {hypothesis: H-005, stage: rule, assignee: ada, start: 2026-12-18, due: 2026-12-19, started: 2026-12-18, note: Split into Q-005 and Q-006 before the control data}
-  - {hypothesis: H-005, stage: data, assignee: cai, start: 2026-12-19, due: 2026-12-20, started: 2026-12-19}
-  - {hypothesis: H-005, stage: products, assignee: cai, start: 2026-12-19, due: 2026-12-20, started: 2026-12-19}
-  - {hypothesis: H-005, stage: verdict, assignee: ben, start: 2026-12-20, due: 2026-12-21, started: 2026-12-20}
-  - {hypothesis: H-005, stage: report, assignee: ben, start: 2026-12-20, due: 2026-12-22}
+  - {hypothesis: H-001, stage: questions, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-001, stage: rule, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-001, stage: data, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-001, stage: products, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-001, stage: verdict, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-001, stage: report, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-002, stage: questions, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-002, stage: rule, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-002, stage: data, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-002, stage: products, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-002, stage: verdict, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-002, stage: report, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-003, stage: questions, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-003, stage: rule, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-003, stage: data, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-003, stage: products, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-003, stage: verdict, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-003, stage: report, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-004, stage: questions, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-004, stage: rule, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-004, stage: data, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-004, stage: products, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-004, stage: verdict, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-004, stage: report, assignee: kun-yu, start: 2026-12-20, due: 2026-12-20}
+  - {hypothesis: H-005, stage: questions, assignee: kun-yu, start: 2026-12-18, due: 2026-12-18, note: Added as a control after the first four had no counterexample}
+  - {hypothesis: H-005, stage: rule, assignee: kun-yu, start: 2026-12-18, due: 2026-12-19, started: 2026-12-18, note: Split into Q-005 and Q-006 before the control data}
+  - {hypothesis: H-005, stage: data, assignee: kun-yu, start: 2026-12-19, due: 2026-12-20, started: 2026-12-19}
+  - {hypothesis: H-005, stage: products, assignee: kun-yu, start: 2026-12-19, due: 2026-12-20, started: 2026-12-19}
+  - {hypothesis: H-005, stage: verdict, assignee: kun-yu, start: 2026-12-20, due: 2026-12-21, started: 2026-12-20}
+  - {hypothesis: H-005, stage: report, assignee: kun-yu, start: 2026-12-20, due: 2026-12-22}

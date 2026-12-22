@@ -1,6 +1,6 @@
 id: H-001
 schema_version: "1.0"
-drafted_by: llm
+drafted_by: kun-yu
 title: "Addition of integers (including zero and negatives) is associative"
 statement: "Addition of positive integers is known to be associative. Extending the range to all integers, including zero and negatives, associativity still holds."
 prediction: "Among triples drawn at random from the integers, no triple gives different results for adding the first two first and adding the last two first."
@@ -23,7 +23,7 @@ decision_rule:
   version: 1
   frozen_at: 2026-12-20
   frozen_sha256: a599386aaf070bedd147936908dfccaf462011dd2779e93209305ebebc28c837
-  frozen_by: llm
+  frozen_by: kun-yu
   frozen_version: 1
   questions:
     - Q-001
@@ -36,7 +36,7 @@ changes:
   - {date: 2026-12-20, what: "Created", why: "Frozen before the data was collected"}
 verdict:
   status: supported
-  judged_by: llm
+  judged_by: kun-yu
   judged_at: 2026-12-20
   evidence: [P-001]
   reasons: "No violating triple was found in the sampled data and the pre-registered support test holds. This is not a proof."

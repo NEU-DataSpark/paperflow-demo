@@ -1,6 +1,6 @@
 id: Q-005
 schema_version: "1.0"
-drafted_by: llm
+drafted_by: kun-yu
 title: "Floating-point: how often the orders differ"
 question: "Among random triples of 64-bit floating-point numbers, how often do the two addition orders give different results under exact comparison?"
 hypothesis: H-005

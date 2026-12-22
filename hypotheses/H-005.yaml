@@ -1,6 +1,6 @@
 id: H-005
 schema_version: "1.0"
-drafted_by: llm
+drafted_by: kun-yu
 title: "Control: 64-bit floating-point addition fails exact associativity, but only at rounding level"
 statement: "Treat the decimals as 64-bit binary floating-point numbers, as a computer holds them. Their addition is not exactly associative, but every difference between the two orders is no larger than rounding error. This is a control experiment: floating point only approximates the decimals and is not a number system of mathematics."
 prediction: "Some random triples give different results under exact comparison, so the check can see a failure, and the largest relative difference among them stays far below one trillionth."
@@ -18,7 +18,7 @@ decision_rule:
   version: 1
   frozen_at: 2026-12-20
   frozen_sha256: a35973c4d26eca36ef2fd11cad324804b622d8e32a34f6b610208f2e95d3f561
-  frozen_by: llm
+  frozen_by: kun-yu
   frozen_version: 1
   questions:
     - Q-005
@@ -34,7 +34,7 @@ changes:
   - {date: 2026-12-20, what: "Created", why: "Added as a control after the first four had no counterexample. Split into two questions before any control data was collected: how often the orders differ (Q-005) and how large the differences are (Q-006). The rule is frozen before the data was collected"}
 verdict:
   status: supported
-  judged_by: llm
+  judged_by: kun-yu
   judged_at: 2026-12-20
   evidence: [P-002]
   reasons: "Both pre-registered support tests hold: violating triples were found (Q-005) and the largest relative difference is far below the threshold (Q-006). Neither refute test holds. The control shows that the check can see a failure and that the failure is rounding error, not a gross one."

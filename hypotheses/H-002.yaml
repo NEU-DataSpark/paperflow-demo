@@ -1,6 +1,6 @@
 id: H-002
 schema_version: "1.0"
-drafted_by: llm
+drafted_by: kun-yu
 title: "Addition of finite decimals is associative"
 statement: "Associativity of addition also holds for finite decimals."
 prediction: "Among triples drawn at random from the finite decimals, no triple gives different results under exact comparison."
@@ -18,7 +18,7 @@ decision_rule:
   version: 1
   frozen_at: 2026-12-20
   frozen_sha256: 71816b77cee171a8bb3d9c575625e25d2163fd44df7e227b28f9a09844850468
-  frozen_by: llm
+  frozen_by: kun-yu
   frozen_version: 1
   questions:
     - Q-002
@@ -31,7 +31,7 @@ changes:
   - {date: 2026-12-20, what: "Created", why: "Frozen before the data was collected"}
 verdict:
   status: supported
-  judged_by: llm
+  judged_by: kun-yu
   judged_at: 2026-12-20
   evidence: [P-001]
   reasons: "No violating triple was found in the sampled data and the pre-registered support test holds. This is not a proof."

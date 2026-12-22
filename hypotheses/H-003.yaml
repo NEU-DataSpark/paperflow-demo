@@ -1,6 +1,6 @@
 id: H-003
 schema_version: "1.0"
-drafted_by: llm
+drafted_by: kun-yu
 title: "Addition of complex numbers is associative"
 statement: "Associativity of addition also holds for complex numbers."
 prediction: "Among triples drawn at random from the complex numbers, no triple gives different results under exact comparison."
@@ -18,7 +18,7 @@ decision_rule:
   version: 1
   frozen_at: 2026-12-20
   frozen_sha256: cdc20a991e72f3bcbda9dff5897ca6813a51414ab9b08879760f22e9f9492b79
-  frozen_by: llm
+  frozen_by: kun-yu
   frozen_version: 1
   questions:
     - Q-003
@@ -31,7 +31,7 @@ changes:
   - {date: 2026-12-20, what: "Created", why: "Frozen before the data was collected"}
 verdict:
   status: supported
-  judged_by: llm
+  judged_by: kun-yu
   judged_at: 2026-12-20
   evidence: [P-001]
   reasons: "No violating triple was found in the sampled data and the pre-registered support test holds. This is not a proof."

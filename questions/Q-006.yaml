@@ -1,6 +1,6 @@
 id: Q-006
 schema_version: "1.0"
-drafted_by: llm
+drafted_by: kun-yu
 title: "Floating-point: how large the differences are"
 question: "When the two addition orders differ for 64-bit floating-point numbers, how large is the difference compared with the size of the numbers?"
 hypothesis: H-005

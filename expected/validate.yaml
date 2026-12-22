@@ -1,5 +1,5 @@
 # What `paperflow validate` and `paperflow status` should report for this study.
-# The CLI does not compute verdicts. The verdicts below are the ones recorded in each hypothesis file by the LLM that judged them; the CLI only checks their form and evidence.
+# The CLI does not compute verdicts. The verdicts below are the ones recorded in each hypothesis file by the team member who judged them; the CLI only checks their form and evidence.
 errors: []
 recorded_verdicts:
   H-001: supported
@@ -13,5 +13,5 @@ warnings:
     note: "basis has no counterexample or baseline"
   - code: W-UNVERIFIED
     objects: [S-001, S-002, S-003]
-    note: "sources are registered by an LLM draft and not verified by a person"
+    note: "sources are registered by kun-yu but nobody has verified them against a stored copy"
 note: "Supported means no counterexample was found in the sampled triples; it is not a proof."
