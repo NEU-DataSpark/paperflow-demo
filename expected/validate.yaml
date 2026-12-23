@@ -7,11 +7,12 @@ recorded_verdicts:
   H-003: supported
   H-004: supported
   H-005: supported
+  H-006: refuted
 warnings:
   - code: W-NO-COUNTER
     objects: [H-003]
     note: "basis has no counterexample or baseline"
   - code: W-UNVERIFIED
-    objects: [S-001, S-002, S-003]
-    note: "sources are registered by kun-yu but nobody has verified them against a stored copy"
-note: "Supported means no counterexample was found in the sampled triples; it is not a proof."
+    objects: [S-001, S-003]
+    note: "sources are registered by kun-yu but nobody has verified them against a stored copy; S-002 was read against its stored copy and is verified"
+note: "Supported means no counterexample was found in the sampled triples; it is not a proof. Refuted (H-006) means at least one counterexample was found."

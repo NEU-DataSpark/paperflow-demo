@@ -41,7 +41,7 @@
   "code": {
     "path": "tools/make_products.py",
     "commit": null,
-    "sha256": "a39ee2ef40e6fb8b256a545fbf4870e270bca2e9465fdbb2859ff4a05f5ece87"
+    "sha256": "2c0cdb6c74fae3e1a82cd2f73739e9ed374dcfce1136a87125c09070f8cd12a8"
   },
   "params": {},
   "outputs": [

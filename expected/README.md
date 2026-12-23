@@ -11,12 +11,12 @@ A small simulated study used to demonstrate the Paperflow structure and as a val
 | Kind | Count |
 | --- | --- |
 | Source | 3 |
-| Hypothesis | 5 |
-| Question | 6 |
-| Dataset | 6 |
-| Rule | 3 |
-| Product | 2 |
-| Report section | 1 |
+| Hypothesis | 6 |
+| Question | 7 |
+| Dataset | 7 |
+| Rule | 4 |
+| Product | 3 |
+| Report section | 2 |
 
 ## Relationship graph
 
@@ -31,6 +31,7 @@ The complete graph of every reference, including rules and report links, is in [
 | H-003 | Addition of complex numbers is associative | supported | S-002 | Q-003 | P-001 |
 | H-004 | Addition of real numbers is associative | supported | S-001 | Q-004 | P-001 |
 | H-005 | Control: 64-bit floating-point addition fails exact associativity, but only at rounding level | supported | S-003 | Q-005, Q-006 | P-001, P-002 |
+| H-006 | Saturating addition of 8-bit integers is associative | refuted | S-001 | Q-008 | P-003 |
 
 ## Questions
 
@@ -42,6 +43,7 @@ The complete graph of every reference, including rules and report links, is in [
 | Q-004 | H-004 | Among random triples of real numbers of the form a + b*sqrt(2), does any triple give different results in the two addition orders? | D-004 | P-001 |
 | Q-005 | H-005 | Among random triples of 64-bit floating-point numbers, how often do the two addition orders give different results under exact comparison? | D-005 | P-001, P-002 |
 | Q-006 | H-005 | When the two addition orders differ for 64-bit floating-point numbers, how large is the difference compared with the size of the numbers? | D-006 | P-002 |
+| Q-008 | H-006 | Among random triples of 8-bit integers added with saturation, does any triple give different results in the two addition orders? | D-007 | P-003 |
 
 ## Datasets
 
@@ -53,6 +55,7 @@ The complete graph of every reference, including rules and report links, is in [
 | D-004 | Real-number triples and the results of both addition orders | active | Q-004 | - | equality@2 |
 | D-005 | Control: 64-bit binary floating-point triples and the results of both addition orders | active | Q-005 | - | equality@2 |
 | D-006 | Control: how large the differences are between the two addition orders of the 64-bit floating-point triples | active | Q-006 | D-005 | deviation@1 |
+| D-007 | Saturating 8-bit integer triples and the results of both addition orders | active | Q-008 | - | saturation@1 |
 
 ## Products
 
@@ -60,6 +63,7 @@ The complete graph of every reference, including rules and report links, is in [
 | --- | --- | --- | --- | --- | --- | --- |
 | P-001 | Associativity check results by number system | table | ok | D-001, D-002, D-003, D-004, D-005 | Q-001, Q-002, Q-003, Q-004, Q-005 | H-001, H-002, H-003, H-004, H-005 |
 | P-002 | Floating-point control: how often the addition orders differ and by how much | table | ok | D-005, D-006 | Q-005, Q-006 | H-005 |
+| P-003 | Saturating 8-bit addition: how often the addition orders differ | table | ok | D-007 | Q-008 | H-006 |
 
 ## Rules
 
@@ -67,14 +71,15 @@ The complete graph of every reference, including rules and report links, is in [
 | --- | --- | --- |
 | deviation | 1 | D-006, P-002 |
 | equality | 2 | D-001, D-002, D-003, D-004, D-005, P-001, P-002 |
-| rate-interval | 1 | P-001, P-002 |
+| rate-interval | 1 | P-001, P-002, P-003 |
+| saturation | 1 | D-007, P-003 |
 
 ## Sources
 
 | ID | Title | Type | Verified | Cited by |
 | --- | --- | --- | --- | --- |
-| S-001 | Associative property | web | unverified | H-001, H-002, H-004 |
-| S-002 | Complex number | web | unverified | H-003 |
+| S-001 | Associative property | web | unverified | H-001, H-002, H-004, H-006 |
+| S-002 | Complex number | web | verified | H-003 |
 | S-003 | Floating-point arithmetic | web | unverified | H-005 |
 
 ## Report sections
@@ -82,3 +87,4 @@ The complete graph of every reference, including rules and report links, is in [
 | ID | Title | Answers | Uses |
 | --- | --- | --- | --- |
 | R-1 | Results for four number systems and one control | H-001, H-002, H-003, H-004, H-005 | P-001, P-002 |
+| R-2 | A refuted hypothesis: saturating eight-bit addition | H-006 | P-003 |

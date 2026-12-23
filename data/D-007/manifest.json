@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "files": [
+    {
+      "path": "derived/summary.csv",
+      "sha256": "5e7e95b5ceda318c1661588c6b8672bc19d94fd2a17cf70c1ee7a63e9204882b",
+      "bytes": 56
+    },
+    {
+      "path": "raw/triples.csv",
+      "sha256": "0f01465e2c1bbfbd743d0660d221ea64a95b5672552c3a588b4a28ccb63282cf",
+      "bytes": 69633
+    }
+  ],
+  "dir_sha256": "e7ae179c252ae22f1cad63b0c2458d11ef305191016c09e283df49723f3f4007"
+}
