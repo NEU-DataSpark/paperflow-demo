@@ -24,7 +24,7 @@ jobs:
       # The CLI lives in its own repository. It is checked out next to the study and built here.
       - uses: actions/checkout@v7
         with:
-          repository: NEU-DataSpark/paperflow
+          repository: paperflow-org/paperflow
           path: paperflow
 
       - uses: pnpm/action-setup@v6

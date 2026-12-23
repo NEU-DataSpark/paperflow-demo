@@ -3,12 +3,12 @@
 #   VIEWER_PORT=9000 docker compose up --build
 # The viewer reads the study mounted at /study with the Paperflow CLI and serves it as a documentation site. It follows the study: after
 # you edit a file the open page reloads, so no restart is needed. It never writes to the study.
-# The image is built from the viewer repository. Once ghcr.io/neu-dataspark/paperflow-viewer is public you can use it instead:
-# replace `build` with `image: ghcr.io/neu-dataspark/paperflow-viewer:edge`.
+# The image is built from the viewer repository. Once ghcr.io/paperflow-org/paperflow-viewer is public you can use it instead:
+# replace `build` with `image: ghcr.io/paperflow-org/paperflow-viewer:edge`.
 services:
   viewer:
     build:
-      context: https://github.com/NEU-DataSpark/paperflow-viewer.git#main
+      context: https://github.com/paperflow-org/paperflow-viewer.git#main
       args:
         PAPERFLOW_REF: main
     image: paperflow-viewer:local
