@@ -1,0 +1,21 @@
+name: saturation
+schema_version: "1.0"
+version: 1
+params:
+  triples: 2000
+  seed: 20261226
+  bits: 8
+  min: -128
+  max: 127
+  comparison: exact
+  tolerance: none
+definitions:
+  saturating_add: "x (+) y is x + y computed exactly and then clamped to the range from min to max: a sum below min becomes min and a sum above max becomes max"
+  sample: "signed 8-bit integers, drawn uniformly from min to max inclusive"
+  violation: "a triple (a, b, c) is a violation when (a (+) b) (+) c and a (+) (b (+) c) are different under exact comparison"
+  scope: "this is a convention of fixed-width hardware arithmetic, like the float64 control of the equality rule; it is not a number system of mathematics"
+changes:
+  - version: 1
+    date: 2026-12-22
+    what: Created before any data was collected
+    why: "H-006 asks whether saturating 8-bit addition is associative, which the equality rule does not define"

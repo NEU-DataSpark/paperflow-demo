@@ -1,0 +1,43 @@
+id: H-006
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-22
+title: Saturating addition of 8-bit integers is associative
+statement: "Wrap-around addition of fixed-width integers is associative, because it is addition modulo a power of two. Saturating addition, which clamps a sum that leaves the range to the nearest end, is also used for 8-bit integers. The claim is that it keeps associativity as well."
+prediction: "Among triples drawn at random from the signed 8-bit integers, no triple gives different results under saturating addition in the two orders."
+lifecycle: registered
+registered_at: 2026-12-22
+basis:
+  - source: S-001
+    role: motivates
+    locator: "text.txt"
+    claim: "The source states what associativity means; the same test applies to any binary operation, including a clamped one"
+    quote: "rearranging the parentheses in such an expression will not change its value"
+  - source: S-001
+    role: counterexample
+    locator: "text.txt"
+    claim: "Associativity is not automatic for an operation that looks like addition: subtraction is not associative, so a clamped addition needs checking"
+    quote: "many important and interesting operations are non-associative; some examples include subtraction, exponentiation, and the vector cross product"
+expects: [P-003]
+report_slot: R-2
+decision_rule:
+  version: 1
+  frozen_at: 2026-12-22
+  frozen_sha256: 63f860d8fa4a8f783c9a4f976df7c06d904a82c0cf0086db6ec8ec88e348d2af
+  frozen_by: kun-yu
+  frozen_version: 1
+  questions:
+    - Q-008
+  tests:
+    - {id: T1, question: Q-008, product: P-003, where: {domain: sat8}, field: violations, op: "==", value: 0}
+    - {id: T2, question: Q-008, product: P-003, where: {domain: sat8}, field: violations, op: ">", value: 0}
+  support_if: {all: [T1]}
+  refute_if: {any: [T2]}
+changes:
+  - {date: 2026-12-22, what: "Created", why: "A second hardware convention next to the float64 control. The rule is frozen before the data was collected"}
+verdict:
+  status: refuted
+  judged_by: kun-yu
+  judged_at: 2026-12-22
+  evidence: [P-003]
+  reasons: "The pre-registered refute test T2 holds: 495 of the 2000 sampled triples give different results in the two orders, so saturating 8-bit addition is not associative. The support test T1 does not hold. A single counterexample is enough to refute the claim; the rate itself depends on the sampled range and is not part of the rule."

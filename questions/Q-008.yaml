@@ -1,0 +1,10 @@
+id: Q-008
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-22
+title: Saturating 8-bit counterexample search
+question: Among random triples of 8-bit integers added with saturation, does any triple give different results in the two addition orders?
+hypothesis: H-006
+approach: Draw two thousand random triples of signed 8-bit integers, add them with saturation at -128 and 127 in both orders, and compare the results exactly.
+status: active
+data_needs: [D-007]

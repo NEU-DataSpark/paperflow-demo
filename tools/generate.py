@@ -7,11 +7,13 @@ arithmetic, and compare the two results exactly (no tolerance).
     python3 tools/generate.py collect --domain integer --out data/D-001
     python3 tools/generate.py derive  --domain integer --out data/D-001
     python3 tools/generate.py deviation --domain float64 --source data/D-005 --out data/D-006
+    python3 tools/generate.py collect --domain sat8 --out data/D-007
 
 `collect` writes raw/triples.csv, `derive` writes derived/summary.csv from it.
 `deviation` is a second study of the same raw triples: it reads the triples of another dataset (`--source`)
 and writes derived/summary.csv with how large the differences are, as defined in rules/deviation.yaml.
-Parameters (sample size, seed) come from rules/equality.yaml.
+Parameters (sample size, seed) come from rules/equality.yaml, except for `sat8`, whose sample size,
+seed and range come from rules/saturation.yaml.
 """
 import argparse
 import csv
@@ -24,6 +26,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DOMAINS = ["integer", "decimal", "complex", "real", "float64"]
+EXTRA = ["sat8"]  # domains with their own rule (rules/saturation.yaml), not part of the equality rule
 getcontext().prec = 60
 
 
@@ -65,19 +68,34 @@ def d_float64():
     return (draw, lambda x, y: x + y, repr)
 
 
+def load_rule(name):
+    return yaml.safe_load((ROOT / "rules" / f"{name}.yaml").read_text(encoding="utf-8"))["params"]
+
+
+def d_sat8():
+    # Saturating addition (rules/saturation.yaml): the exact sum clamped to [min, max].
+    p = load_rule("saturation")
+    lo, hi = p["min"], p["max"]
+    return (lambda rng: rng.randint(lo, hi), lambda x, y: max(lo, min(hi, x + y)), str)
+
+
 FACTORY = {"integer": d_integer, "decimal": d_decimal, "complex": d_complex, "real": d_real,
-           "float64": d_float64}
+           "float64": d_float64, "sat8": d_sat8}
 
 
-def params():
-    rule = yaml.safe_load((ROOT / "rules" / "equality.yaml").read_text(encoding="utf-8"))
-    return rule["params"]["triples_per_domain"], rule["params"]["seed_base"]
+def sample(domain):
+    """Sample size and seed of one domain."""
+    if domain == "sat8":
+        p = load_rule("saturation")
+        return p["triples"], p["seed"]
+    p = load_rule("equality")
+    return p["triples_per_domain"], p["seed_base"] + DOMAINS.index(domain)
 
 
 def collect(domain, out):
-    n, seed_base = params()
+    n, seed = sample(domain)
     draw, add, show = FACTORY[domain]()
-    rng = random.Random(seed_base + DOMAINS.index(domain))
+    rng = random.Random(seed)
     rows = []
     for i in range(1, n + 1):
         a, b, c = draw(rng), draw(rng), draw(rng)
@@ -128,7 +146,7 @@ def deviation(domain, source, out):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["collect", "derive", "deviation"])
-    ap.add_argument("--domain", required=True, choices=DOMAINS)
+    ap.add_argument("--domain", required=True, choices=DOMAINS + EXTRA)
     ap.add_argument("--out", required=True)
     ap.add_argument("--source", help="dataset whose raw triples `deviation` reads")
     a = ap.parse_args()

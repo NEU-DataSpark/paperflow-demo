@@ -68,7 +68,7 @@ def main():
     equality = yaml.safe_load((ROOT / "rules" / "equality.yaml").read_text(encoding="utf-8"))
     deviation = yaml.safe_load((ROOT / "rules" / "deviation.yaml").read_text(encoding="utf-8"))
     interval = yaml.safe_load((ROOT / "rules" / "rate-interval.yaml").read_text(encoding="utf-8"))
-    hashes = {d: write_manifest(d) for d in [d for _, d, _, _ in DOMAINS] + ["D-006"]}
+    hashes = {d: write_manifest(d) for d in [d for _, d, _, _ in DOMAINS] + ["D-006", "D-007"]}
     rows = []
     for domain, d, label, space in DOMAINS:
         s = next(csv.DictReader(open(ROOT / "data" / d / "derived" / "summary.csv", encoding="utf-8")))
@@ -119,6 +119,7 @@ def main():
     }
     (pdir / "product.json").write_text(json.dumps(env, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     make_control_product(equality, deviation, interval, hashes)
+    make_saturation_product(interval, hashes)
 
 
 def make_control_product(equality, deviation, interval, hashes):
@@ -160,6 +161,45 @@ def make_control_product(equality, deviation, interval, hashes):
             {"text": "The 95% interval of the rate is a Wilson score interval over the triples of this one sample (rules/rate-interval.yaml); the largest differences are maxima of the same sample and have no interval. The table has one row, so it declares no chart; the rate is drawn next to the four number systems in P-001.", "severity": "info"}],
         "status": "ok", "status_note": "", "built_at": "2026-12-22T00:00:00Z",
         "links": [{"rel": "derived_from", "target": f"{d}#derived"} for d in ("D-005", "D-006")],
+    }
+    (pdir / "product.json").write_text(json.dumps(env, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def make_saturation_product(interval, hashes):
+    """P-003 answers Q-008 for H-006: saturating 8-bit addition, measured with its own rule (rules/saturation.yaml)."""
+    saturation = yaml.safe_load((ROOT / "rules" / "saturation.yaml").read_text(encoding="utf-8"))
+    s = next(csv.DictReader(open(ROOT / "data" / "D-007" / "derived" / "summary.csv", encoding="utf-8")))
+    pdir = ROOT / "products" / "P-003"
+    pdir.mkdir(parents=True, exist_ok=True)
+    with open(pdir / "data.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["domain", "n", "violations", "violation_rate", "violation_rate_low", "violation_rate_high"])
+        w.writerow([s["domain"], s["n"], s["violations"], s["violation_rate"], *wilson(int(s["violations"]), int(s["n"]), interval["params"]["z"])])
+    env = {
+        "id": "P-003", "schema_version": "1.0", "kind": "table",
+        "title": "Saturating 8-bit addition: how often the addition orders differ",
+        "question": "For random triples of signed 8-bit integers added with saturation, how often do the two addition orders give different results?",
+        "answers": ["Q-008"],
+        "tests": ["H-006"],
+        "inputs": [{"ref": "D-007", "sha256": hashes["D-007"]}],
+        "rules": [rule_link(saturation), rule_link(interval)],
+        "code": {"path": "tools/make_products.py", "commit": None, "sha256": sha256_file(Path(__file__))},
+        "params": {},
+        "outputs": [{"role": "data", "path": "data.csv", "sha256": sha256_file(pdir / "data.csv")}],
+        "key": ["domain"],
+        "columns": [
+            {"name": "domain", "role": "key", "type": "string", "label": "Arithmetic"},
+            {"name": "n", "role": "measure", "type": "int", "label": "Triples sampled"},
+            {"name": "violations", "role": "measure", "type": "int", "label": "Counterexamples"},
+            {"name": "violation_rate", "role": "measure", "type": "float", "unit": "ratio", "format": "0.0%", "label": "Counterexample rate"},
+            {"name": "violation_rate_low", "role": "measure", "type": "float", "unit": "ratio", "format": "0.0%", "label": "Counterexample rate, 95% interval low"},
+            {"name": "violation_rate_high", "role": "measure", "type": "float", "unit": "ratio", "format": "0.0%", "label": "Counterexample rate, 95% interval high"}],
+        "limits": [
+            {"text": "Saturating 8-bit addition is a convention of fixed-width hardware arithmetic, not a number system of mathematics; the result says nothing about the integers of H-001.", "severity": "warn"},
+            {"text": "The rate depends on the sample: triples drawn uniformly from the whole 8-bit range overflow often, and triples of small numbers would rarely differ. The decision rule reads only whether any counterexample exists.", "severity": "warn"},
+            {"text": "The 95% interval of the rate is a Wilson score interval over the triples of this one sample (rules/rate-interval.yaml). The table has one row, so it declares no chart.", "severity": "info"}],
+        "status": "ok", "status_note": "", "built_at": "2026-12-22T00:00:00Z",
+        "links": [{"rel": "derived_from", "target": "D-007#derived"}],
     }
     (pdir / "product.json").write_text(json.dumps(env, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
