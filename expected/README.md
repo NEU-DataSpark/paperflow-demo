@@ -14,7 +14,7 @@ A small simulated study used to demonstrate the Paperflow structure and as a val
 | Hypothesis | 5 |
 | Question | 6 |
 | Dataset | 6 |
-| Rule | 2 |
+| Rule | 3 |
 | Product | 2 |
 | Report section | 1 |
 
@@ -67,6 +67,7 @@ The complete graph of every reference, including rules and report links, is in [
 | --- | --- | --- |
 | deviation | 1 | D-006, P-002 |
 | equality | 2 | D-001, D-002, D-003, D-004, D-005, P-001, P-002 |
+| rate-interval | 1 | P-001, P-002 |
 
 ## Sources
 

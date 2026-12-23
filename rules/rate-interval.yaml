@@ -1,0 +1,16 @@
+name: rate-interval
+schema_version: "1.0"
+version: 1
+params:
+  confidence_level: 0.95
+  method: wilson
+  z: 1.959963984540054
+definitions:
+  rate_interval: "the Wilson score interval of violations / n at confidence_level: center (k + z^2/2) / (n + z^2), half width z * sqrt(k(n-k)/n + z^2/4) / (n + z^2), where k is violations and z the two-sided normal quantile"
+  why_wilson: "with zero counterexamples the plain normal interval has width zero; the Wilson interval still gives an upper bound, about z^2 / (n + z^2)"
+  scope: "the interval covers the rate in the sampled range of each domain, drawn as in the equality rule; it says nothing about numbers outside that range and is not a proof"
+changes:
+  - version: 1
+    date: 2026-12-22
+    what: Created
+    why: "The products had no interval: a rate of zero from a finite sample reads as if no counterexample could exist. The interval does not enter any decision rule; the verdicts read the counts"

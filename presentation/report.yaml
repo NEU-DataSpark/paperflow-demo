@@ -9,4 +9,5 @@ sections:
     blocks:
       - {text: "text.md#r-1"}
       - {product: P-001, as: table}
+      - {product: P-001, as: chart, chart: violation-rate-by-domain}
       - {product: P-002, as: table}

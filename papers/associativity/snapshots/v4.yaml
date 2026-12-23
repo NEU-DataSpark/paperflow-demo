@@ -1,0 +1,65 @@
+schema_version: "1.0"
+version: v4
+based_on: v3
+objects:
+  - ref: assoc:D-001
+    sha256: c869f5d305d539a83ad1e89a01c1741092ea11976fdf427b464f4addc91b2f1e
+  - ref: assoc:D-002
+    sha256: f95a04223f466c828f9cb111f7733ce0f42af6b26dd87caf45eef425c3c8be3b
+  - ref: assoc:D-003
+    sha256: eaebe6ede9bb2723c235ae79d6bd5457c24f783aee34fc7d731fc93a9388f321
+  - ref: assoc:D-004
+    sha256: e7b58070eb4f38d1bd26ef83b23a3a216ca27df5dbe19414008acf1303b2ac56
+  - ref: assoc:D-005
+    sha256: 524f462e4ec3b7974bffed57e1402d98a7196f0edf678463f1182c38386d6dac
+  - ref: assoc:D-006
+    sha256: a9b0d407038cf5d2a6e45280e909f6d3c805a6fb483d758a55432f19573c1f50
+  - ref: assoc:H-001
+    sha256: 38bfd3f111e4c472349c2c1264b91a03513356f36a4f8a116a18ba71cc0f1cd5
+  - ref: assoc:H-002
+    sha256: d26bb977a5aa4807696a0cda6c3f60cb203bd9a39745f73a985b8078c7f29770
+  - ref: assoc:H-003
+    sha256: 4fe6fff8cb8ec9d8040c846004c6a639cd7abac657145af87de1ce2ae507c8cc
+  - ref: assoc:H-004
+    sha256: 5996c38f2153941c52f0e6f94fc0a22828a468bd6325be69d47f2fce3242334e
+  - ref: assoc:H-005
+    sha256: 0f4125199fee37cfa4760f72fc08dce3955e21a71f8b22358fd8214a8ffa0cc8
+  - ref: assoc:P-001
+    sha256: efcba0137173b19de092df79b0754f20be36cfcdbf57f44a3415937feb9d617a
+  - ref: assoc:P-002
+    sha256: 6bdc50b56628a3698b68feabf9a855a1ebbd509c9830321c02717e1a7fe65033
+  - ref: assoc:Q-001
+    sha256: bef661cc2a0f0e0dff8daaf7d5c041a0807caa22045267fa0d5d24ab318306cc
+  - ref: assoc:Q-002
+    sha256: f9a34940250932f4f09dd2fbaa2b7f71c486ab0ede3e6835f0a55092fabf691f
+  - ref: assoc:Q-003
+    sha256: 5fd8fe551bfaea953f2e7b2da1ea0e38d2bdfb244a4f42b9d8c21973d56bab01
+  - ref: assoc:Q-004
+    sha256: 58ec282af53f2e521b249e34d6c7232c1d39c3f054fcaff1a91711825a9c2c14
+  - ref: assoc:Q-005
+    sha256: 7917ee2df2598919dc4bf9e1e90e2ceeef3c22cfd9b47503a6fe17eeebd24f34
+  - ref: assoc:Q-006
+    sha256: c8fce2d18595a2f4333c40a701aa8dcbe332f32b468aaba81e72e48bb54311e9
+  - ref: assoc:R-1
+    sha256: 332eaa006bc75d5648f063ee52180d385fac11b9d8b7c7fce975772f45cfd1e6
+  - ref: assoc:S-001
+    sha256: 4058e15b5be69eebdd55bd61448f5ef5a787767c8e24db0a2090e8aaa116473b
+  - ref: assoc:S-002
+    sha256: 894a0717866c88b81af20d9a2d96cde03dec7f2a741ac1348eb65c26212dd899
+  - ref: assoc:S-003
+    sha256: 3a361521f0bf2c463db7008dde750f6a938943795f6488138a1b9bf19f495713
+  - ref: assoc:deviation
+    sha256: 92466456467fe8a5cc328f1647e9993c8946aeb164b131811cc464db3d3f908e
+  - ref: assoc:equality
+    sha256: 627921396c213142c366a0c580f22aa1a3e844d251aa07145d4dc0a481fc1adf
+  - ref: assoc:rate-interval
+    sha256: 8589eb4ab8b12e6ed739f3a7af8c9666625bcc56a666267abef5ba342b7d50b2
+sections:
+  - id: PS-1
+    sha256: cf936775eb1adbb90ad5aae1640f12ad8bc4651b0a0787a70454b8dbfefe563a
+  - id: PS-2
+    sha256: 68acf5fc259e3c72feec65f1cca8cc48940179c79fb4c48c0072b0d79b11420a
+  - id: PS-3
+    sha256: 3175ead8411894d558b28765698f9acf843acedc4769ef66a2b5b9ab66b4b3b2
+  - id: PS-4
+    sha256: a8d76ff0fa0de94ef63a4d4a3a1d6ed2fc0d6ab6ff85e7f1166fd5979ea3fc9a

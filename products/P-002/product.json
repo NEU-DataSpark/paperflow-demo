@@ -31,19 +31,24 @@
       "name": "deviation",
       "version": 1,
       "sha256": "cf43907a3fe66cfa74b129307ce341e8166cc8eb6ae8ecfe80a910a4daa5909d"
+    },
+    {
+      "name": "rate-interval",
+      "version": 1,
+      "sha256": "75e7c8463e2c9f1aeaf8a42544cc122c920eef8332101eeb3769bfd306f431f9"
     }
   ],
   "code": {
     "path": "tools/make_products.py",
     "commit": null,
-    "sha256": "7e2e07fe9906d84a7892b5bcc0a34bf56593f696c589b7b0a4ceb36361fc3119"
+    "sha256": "a39ee2ef40e6fb8b256a545fbf4870e270bca2e9465fdbb2859ff4a05f5ece87"
   },
   "params": {},
   "outputs": [
     {
       "role": "data",
       "path": "data.csv",
-      "sha256": "70d0285b889305b9e6f65f3a56e8a3a1e5f2885f834b6ba3ec6853b80eca9a42"
+      "sha256": "dda10abdc55a28734a8a555bf55d5f725735482c25f3ebe7ef07de2c7ca890bf"
     }
   ],
   "key": [
@@ -77,6 +82,22 @@
       "label": "Counterexample rate (Q-005, from D-005)"
     },
     {
+      "name": "violation_rate_low",
+      "role": "measure",
+      "type": "float",
+      "unit": "ratio",
+      "format": "0.0%",
+      "label": "Counterexample rate, 95% interval low"
+    },
+    {
+      "name": "violation_rate_high",
+      "role": "measure",
+      "type": "float",
+      "unit": "ratio",
+      "format": "0.0%",
+      "label": "Counterexample rate, 95% interval high"
+    },
+    {
       "name": "max_abs_diff",
       "role": "measure",
       "type": "float",
@@ -102,11 +123,15 @@
     {
       "text": "This is a control experiment on binary floating point, which is not a number system of mathematics.",
       "severity": "warn"
+    },
+    {
+      "text": "The 95% interval of the rate is a Wilson score interval over the triples of this one sample (rules/rate-interval.yaml); the largest differences are maxima of the same sample and have no interval. The table has one row, so it declares no chart; the rate is drawn next to the four number systems in P-001.",
+      "severity": "info"
     }
   ],
   "status": "ok",
   "status_note": "",
-  "built_at": "2026-12-20T00:00:00Z",
+  "built_at": "2026-12-22T00:00:00Z",
   "links": [
     {
       "rel": "derived_from",

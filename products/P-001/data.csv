@@ -1,6 +1,6 @@
-domain,label,n,violations,violation_rate,sample_space
-integer,Integers (zero and negatives included),2000,0,0,integers from negative one million to one million
-decimal,Finite decimals,2000,0,0,"six fractional digits, from negative one thousand to one thousand"
-complex,Complex numbers,2000,0,0,complex numbers whose real and imaginary parts are rational
-real,Real numbers,2000,0,0,a rational plus a rational multiple of the square root of two
-float64,Control: 64-bit binary floating-point numbers,2000,629,0.3145,"the same six-digit decimals, held as double-precision floating point"
+domain,label,n,violations,violation_rate,violation_rate_low,violation_rate_high,sample_space
+integer,Integers (zero and negatives included),2000,0,0,0,0.00191705,integers from negative one million to one million
+decimal,Finite decimals,2000,0,0,0,0.00191705,"six fractional digits, from negative one thousand to one thousand"
+complex,Complex numbers,2000,0,0,0,0.00191705,complex numbers whose real and imaginary parts are rational
+real,Real numbers,2000,0,0,0,0.00191705,a rational plus a rational multiple of the square root of two
+float64,Control: 64-bit binary floating-point numbers,2000,629,0.3145,0.294523,0.335188,"the same six-digit decimals, held as double-precision floating point"

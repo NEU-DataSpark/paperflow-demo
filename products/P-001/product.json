@@ -45,19 +45,24 @@
       "name": "equality",
       "version": 2,
       "sha256": "8987faa3d5a2c73e67b06bd7204356e69ca7e6ea8f629241babaf6626682d0be"
+    },
+    {
+      "name": "rate-interval",
+      "version": 1,
+      "sha256": "75e7c8463e2c9f1aeaf8a42544cc122c920eef8332101eeb3769bfd306f431f9"
     }
   ],
   "code": {
     "path": "tools/make_products.py",
     "commit": null,
-    "sha256": "7e2e07fe9906d84a7892b5bcc0a34bf56593f696c589b7b0a4ceb36361fc3119"
+    "sha256": "a39ee2ef40e6fb8b256a545fbf4870e270bca2e9465fdbb2859ff4a05f5ece87"
   },
   "params": {},
   "outputs": [
     {
       "role": "data",
       "path": "data.csv",
-      "sha256": "3c36858490d96e4a6337c97395ce726ec894daa3072cd1b743943fa0b05b7e9a"
+      "sha256": "86726b3fdeae746014a4ffe8ced04893f2ab3026580e66f4de7c6371b993862c"
     }
   ],
   "key": [
@@ -97,6 +102,22 @@
       "label": "Counterexample rate"
     },
     {
+      "name": "violation_rate_low",
+      "role": "measure",
+      "type": "float",
+      "unit": "ratio",
+      "format": "0.00%",
+      "label": "Counterexample rate, 95% interval low"
+    },
+    {
+      "name": "violation_rate_high",
+      "role": "measure",
+      "type": "float",
+      "unit": "ratio",
+      "format": "0.00%",
+      "label": "Counterexample rate, 95% interval high"
+    },
+    {
       "name": "sample_space",
       "role": "label",
       "type": "string",
@@ -117,13 +138,45 @@
       "severity": "info"
     },
     {
+      "text": "The 95% interval of each rate is a Wilson score interval over the triples of one sample (rules/rate-interval.yaml). For a domain with no counterexample its upper end only bounds how common counterexamples could be in the sampled range; it is not a proof and does not enter any decision rule.",
+      "severity": "info"
+    },
+    {
       "text": "The float64 row is a control experiment: it holds the decimals as approximate binary floating-point numbers, which are not a number system of mathematics, so it cannot be equated with the mathematical conclusions in the other rows.",
       "severity": "warn"
     }
   ],
+  "charts": [
+    {
+      "id": "violation-rate-by-domain",
+      "type": "bar",
+      "intent": "comparison",
+      "title": "Counterexample rate by number system",
+      "alt": "One bar per number system for the share of sampled triples whose two addition orders differ, with its 95% interval. The four number systems have no counterexample and an interval from zero to about two in a thousand; the float64 control has a bar near one third.",
+      "x": {
+        "column": "domain",
+        "scale": "category",
+        "label": "Number system"
+      },
+      "y": [
+        {
+          "column": "violation_rate",
+          "low": "violation_rate_low",
+          "high": "violation_rate_high"
+        }
+      ],
+      "axes": {
+        "y": {
+          "label": "Counterexample rate",
+          "zero": true
+        }
+      },
+      "interval": "95% Wilson score interval over the sampled triples (rules/rate-interval.yaml)"
+    }
+  ],
   "status": "ok",
   "status_note": "",
-  "built_at": "2026-12-20T00:00:00Z",
+  "built_at": "2026-12-22T00:00:00Z",
   "links": [
     {
       "rel": "derived_from",

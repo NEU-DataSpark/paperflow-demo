@@ -56,3 +56,6 @@ items:
 - ref: assoc:deviation
   role: method
   note: The rule that tests the size of the differences.
+- ref: assoc:rate-interval
+  role: method
+  note: The Wilson interval of each counterexample rate; it bounds the rate but enters no decision rule.

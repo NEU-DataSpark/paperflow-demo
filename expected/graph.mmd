@@ -30,6 +30,7 @@ flowchart LR
   subgraph grp_rule["Rules"]
     rule_deviation["rule deviation"]
     rule_equality["rule equality"]
+    rule_rate_interval["rule rate-interval"]
   end
   subgraph grp_P["Products"]
     P_001["P-001<br/>Associativity check…"]
@@ -68,12 +69,14 @@ flowchart LR
   P_001 -->|"answers"| Q_004
   P_001 -->|"answers"| Q_005
   P_001 -->|"rule"| rule_equality
+  P_001 -->|"rule"| rule_rate_interval
   P_002 -->|"input"| D_005
   P_002 -->|"input"| D_006
   P_002 -->|"answers"| Q_005
   P_002 -->|"answers"| Q_006
   P_002 -->|"rule"| rule_deviation
   P_002 -->|"rule"| rule_equality
+  P_002 -->|"rule"| rule_rate_interval
   Q_001 -->|"needs"| D_001
   Q_001 -->|"part of"| H_001
   Q_002 -->|"needs"| D_002
@@ -104,6 +107,6 @@ flowchart LR
   class H_001,H_002,H_003,H_004,H_005 c_H
   class Q_001,Q_002,Q_003,Q_004,Q_005,Q_006 c_Q
   class D_001,D_002,D_003,D_004,D_005,D_006 c_D
-  class rule_deviation,rule_equality c_rule
+  class rule_deviation,rule_equality,rule_rate_interval c_rule
   class P_001,P_002 c_P
   class R_1 c_R
