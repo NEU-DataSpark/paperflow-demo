@@ -1,0 +1,32 @@
+schema_version: "1.0"
+panels:
+  - title: "Question and Method"
+    blocks:
+      - {heading: "The question", text: text.md#question}
+      - {asset: assets/two-orders.svg, alt: "Two ways to group the addition of three numbers, compared for equality"}
+      - {text: text.md#definition, style: callout}
+      - {heading: "How it was checked", text: text.md#method}
+  - title: "Exact Number Systems"
+    blocks:
+      - hypotheses:
+          - {ref: assoc:H-001, label: "Integers are associative"}
+          - {ref: assoc:H-002, label: "Finite decimals are associative"}
+          - {ref: assoc:H-003, label: "Complex numbers are associative"}
+          - {ref: assoc:H-004, label: "Real numbers are associative"}
+      - {heading: "Counterexample rate", product: assoc:P-001, as: chart, chart: violation-rate-by-domain}
+  - title: "Where the Order Matters"
+    blocks:
+      - hypotheses:
+          - {ref: assoc:H-005, label: "Floating point differs, but only by rounding"}
+          - {ref: assoc:H-006, label: "Saturating addition is associative"}
+      - stats:
+          - {value: "{{cell:assoc:P-002#float64@violation_rate}}", label: "of floating-point triples differ"}
+          - {value: "{{cell:assoc:P-003#sat8@violation_rate}}", label: "of saturating triples differ"}
+      - {heading: "Floating point", text: text.md#float}
+      - {heading: "Saturating integers", text: text.md#saturating}
+  - title: "Conclusions"
+    blocks:
+      - {text: text.md#close, style: banner}
+      - {heading: "What it means in practice", text: text.md#practice}
+      - {heading: "Check it yourself", text: text.md#study, style: callout}
+      - {heading: "Limits", text: text.md#limits, style: note}

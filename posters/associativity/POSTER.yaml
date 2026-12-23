@@ -1,0 +1,11 @@
+name: associativity-poster
+title: "When does the order of additions matter?"
+subtitle: "Exact number systems, floating point and saturating integers"
+schema_version: "1.0"
+language: en
+event: "Example only"
+authors: ["Paperflow demo team"]
+footer: "A simulated study that demonstrates Paperflow. The mathematical answers are already known."
+format: {width: 36, height: 24, unit: in}
+theme: {primary: "#1d3557", accent: "#c1121f"}
+studies: {assoc: ../..}

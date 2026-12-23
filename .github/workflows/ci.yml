@@ -84,6 +84,11 @@ jobs:
         working-directory: paperflow
         run: node dist/cli.mjs paper validate ../paperflow-demo/papers/associativity
 
+      # The example poster reads the study in the same way. It must have no errors.
+      - name: Validate the example poster
+        working-directory: paperflow
+        run: node dist/cli.mjs poster validate ../paperflow-demo/posters/associativity
+
       - name: Export index matches expected/paper-index.json
         working-directory: paperflow
         run: |
