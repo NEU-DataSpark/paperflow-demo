@@ -11,3 +11,11 @@ sections:
       - {product: P-001, as: table}
       - {product: P-001, as: chart, chart: violation-rate-by-domain}
       - {product: P-002, as: table}
+  - id: R-2
+    title: "A refuted hypothesis: saturating eight-bit addition"
+    opening: "Saturating addition of eight-bit integers is not associative: the sample has many counterexamples, so H-006 is refuted."
+    answers: [H-006]
+    uses: [P-003]
+    blocks:
+      - {text: "text.md#r-2"}
+      - {product: P-003, as: table}
