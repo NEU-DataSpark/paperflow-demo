@@ -11,4 +11,6 @@ selected:
   role: result
 - ref: assoc:H-005
   role: result
-excluded: []
+excluded:
+- ref: assoc:H-006
+  reason: Out of scope, not left out for its verdict. The paper is about number systems; saturating eight-bit addition is a hardware convention like the float64 control, and the paper keeps one control (H-005) to show that the check can fail. H-006 is refuted in the study (R-2) and stays there for anyone who needs it.
