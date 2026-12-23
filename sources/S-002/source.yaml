@@ -16,8 +16,9 @@ copy:
   text_sha256: "7a5584cdf162745ffc08fe4cbffb732db330bee9e151bac2ec3c8ae89bd22465"
 license_note: "Text of Wikipedia, CC BY-SA 4.0; the plain-text extract text.txt is a derivative copy, attribute Wikipedia contributors"
 verified:
-  status: unverified
+  status: verified
   by: kun-yu
-  date: 2026-12-20
-  method: quote-check
+  date: 2026-12-22
+  method: read
+  note: "Read the addition section and the arithmetic rules in text.txt: the quote in H-003 is verbatim, and the page says complex addition is component by component and satisfies the associative law, which is all the study relies on"
 tags: [mathematics, algebra]
