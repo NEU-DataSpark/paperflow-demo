@@ -17,7 +17,7 @@ A demonstration repository for Paperflow. It shows how a research study is laid 
   - `schedule.mmd`: the gantt chart of the plan and the recorded work (`paperflow graph --format gantt`). It has no today marker, so it does not change from day to day.
   - `paper-index.json`: the export index of the example paper (`paperflow paper export`). It holds locations and hashes only; no typesetting is done in this repository.
 
-`.github/workflows/ci.yml` checks this study with the Paperflow CLI: it checks out `paperflow-org/paperflow` next to the study, builds it, and runs `validate`, `readme --check`, `graph --format gantt --check` and `verify` against the study, comparing with `expected/`.
+`.github/workflows/ci.yml` checks this study with the Paperflow CLI: it checks out `paperflow-org/paperflow` next to the study, builds it, and runs `validate`, `readme --check`, `graph --format gantt --check` and `verify` against the study, comparing with `expected/`. It also validates the example paper and poster, and checks that the paper's export index matches `expected/paper-index.json`.
 
 The test fixtures with deliberate mistakes are not here. They are in the Paperflow repository under `tests/fixtures/`.
 
