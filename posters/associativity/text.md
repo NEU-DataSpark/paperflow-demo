@@ -32,7 +32,7 @@ Exact number systems leave the order free. Rounding and clamping do not.
 
 ## limits
 
-A sample can refute associativity but cannot prove it: "supported" means that no counterexample was found among the sampled triples {{cite:assoc:S-001}}. The floating-point behaviour is the one described for this arithmetic {{cite:assoc:S-003}}.
+A sample can refute associativity but cannot prove it: "supported" means that no counterexample was found among the sampled triples {{cite:assoc:S-001}}. The floating-point behaviour is the one described for this arithmetic {{cite:assoc:S-003}}. None of this is new: the study is a teaching demo of known results, researched under a waiver of the innovation requirement.
 
 ## study
 

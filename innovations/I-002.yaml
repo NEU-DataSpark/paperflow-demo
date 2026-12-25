@@ -1,0 +1,14 @@
+id: I-002
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-24
+title: "Sampled check of associativity on finite decimals"
+statement: "A check on random triples that addition of finite decimals is associative under exact comparison."
+hypothesis: H-002
+type: advance
+status: active
+search:
+  - {where: "Wikipedia", query: "\"Associative property\"", date: 2026-12-24, by: kun-yu, result: "S-001 states that addition of real numbers, which include the finite decimals, is associative."}
+prior_work:
+  - {source: S-001, done: "States that addition of real numbers is associative.", difference: "Nothing new: a sample of finite decimals, a subset of the reals."}
+assessment: {result: done, by: kun-yu, date: 2026-12-24, reasons: "The closest work already states the result for a larger set."}

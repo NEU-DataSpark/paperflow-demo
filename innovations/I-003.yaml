@@ -1,0 +1,15 @@
+id: I-003
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-24
+title: "Sampled check of associativity on complex numbers"
+statement: "A check on random triples that addition of complex numbers is associative under exact comparison."
+hypothesis: H-003
+type: advance
+status: active
+search:
+  - {where: "Wikipedia", query: "\"Associative property\"", date: 2026-12-24, by: kun-yu, result: "S-001 and S-002 state that addition of complex numbers is associative."}
+  - {where: "Wikipedia", query: "\"Complex number\"", date: 2026-12-24, by: kun-yu, result: "S-001 and S-002 state that addition of complex numbers is associative."}
+prior_work:
+  - {source: S-002, done: "States that complex addition is done component by component and is associative.", difference: "Nothing new: a sampled check of a stated property."}
+assessment: {result: done, by: kun-yu, date: 2026-12-24, reasons: "The closest work already states the result."}

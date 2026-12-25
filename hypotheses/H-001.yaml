@@ -40,3 +40,7 @@ verdict:
   judged_at: 2026-12-20
   evidence: [P-001]
   reasons: "No violating triple was found in the sampled data and the pre-registered support test holds. This is not a proof."
+innovation_waiver:
+  by: kun-yu
+  date: 2026-12-24
+  reason: "Teaching demo: the answer is already known, and the study is run to show the record chain, not to claim a new result."

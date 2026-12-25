@@ -1,0 +1,15 @@
+id: I-005
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-24
+title: "Size of the floating-point associativity failures"
+statement: "A measurement of how often and by how much 64-bit floating-point addition differs between the two orders."
+hypothesis: H-005
+type: advance
+status: active
+search:
+  - {where: "Wikipedia", query: "\"Associative property\"", date: 2026-12-24, by: kun-yu, result: "S-001 and S-003 state that floating-point addition is not associative because of rounding."}
+  - {where: "Wikipedia", query: "\"Floating-point arithmetic\"", date: 2026-12-24, by: kun-yu, result: "S-001 and S-003 state that floating-point addition is not associative because of rounding."}
+prior_work:
+  - {source: S-003, done: "States that floating-point addition is not necessarily associative.", difference: "No new knowledge: the rate and size measured here describe one random sample."}
+assessment: {result: done, by: kun-yu, date: 2026-12-24, reasons: "The closest work already states the failure and its cause, rounding."}

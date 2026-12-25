@@ -59,3 +59,18 @@ items:
 - ref: assoc:rate-interval
   role: method
   note: The Wilson interval of each counterexample rate; it bounds the rate but enters no decision rule.
+- ref: assoc:I-001
+  role: limits
+  note: Recorded as already done; its hypothesis was researched under a waiver.
+- ref: assoc:I-002
+  role: limits
+  note: Recorded as already done; its hypothesis was researched under a waiver.
+- ref: assoc:I-003
+  role: limits
+  note: Recorded as already done; its hypothesis was researched under a waiver.
+- ref: assoc:I-004
+  role: limits
+  note: Recorded as already done; its hypothesis was researched under a waiver.
+- ref: assoc:I-005
+  role: limits
+  note: Recorded as already done; its hypothesis was researched under a waiver.

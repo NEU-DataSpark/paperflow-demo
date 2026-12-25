@@ -9,6 +9,12 @@ recorded_verdicts:
   H-005: supported
   H-006: refuted
 warnings:
+  - code: W-INNOVATION-OPEN
+    objects: [I-001, I-002, I-003, I-004, I-005, I-006]
+    note: "each innovation is judged already done: the answers are known mathematics"
+  - code: W-INNOVATION-WAIVED
+    objects: [H-001, H-002, H-003, H-004, H-005, H-006]
+    note: "each hypothesis is researched under a recorded waiver, as a teaching demo"
   - code: W-NO-COUNTER
     objects: [H-003]
     note: "basis has no counterexample or baseline"

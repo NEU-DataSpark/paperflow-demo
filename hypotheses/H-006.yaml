@@ -41,3 +41,7 @@ verdict:
   judged_at: 2026-12-22
   evidence: [P-003]
   reasons: "The pre-registered refute test T2 holds: 495 of the 2000 sampled triples give different results in the two orders, so saturating 8-bit addition is not associative. The support test T1 does not hold. A single counterexample is enough to refute the claim; the rate itself depends on the sampled range and is not part of the rule."
+innovation_waiver:
+  by: kun-yu
+  date: 2026-12-24
+  reason: "Teaching demo: the answer is already known, and the study is run to show the record chain, not to claim a new result."

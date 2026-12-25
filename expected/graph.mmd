@@ -3,6 +3,7 @@ flowchart LR
     S_001["S-001<br/>Associative property"]
     S_002["S-002<br/>Complex number"]
     S_003["S-003<br/>Floating-point arit…"]
+    S_004["S-004<br/>Saturation arithmet…"]
   end
   subgraph grp_H["Hypotheses"]
     H_001["H-001<br/>Addition of integer…"]
@@ -11,6 +12,14 @@ flowchart LR
     H_004["H-004<br/>Addition of real nu…"]
     H_005["H-005<br/>Control: 64-bit flo…"]
     H_006["H-006<br/>Saturating addition…"]
+  end
+  subgraph grp_I["Innovations"]
+    I_001["I-001<br/>Sampled check of as…"]
+    I_002["I-002<br/>Sampled check of as…"]
+    I_003["I-003<br/>Sampled check of as…"]
+    I_004["I-004<br/>Sampled check of as…"]
+    I_005["I-005<br/>Size of the floatin…"]
+    I_006["I-006<br/>Sampled check of sa…"]
   end
   subgraph grp_Q["Questions"]
     Q_001["Q-001<br/>Integer counterexam…"]
@@ -68,6 +77,18 @@ flowchart LR
   H_006 -->|"expects"| P_003
   H_006 -->|"basis:counterexample"| S_001
   H_006 -->|"basis:motivates"| S_001
+  I_001 -->|"new in"| H_001
+  I_001 -->|"prior work"| S_001
+  I_002 -->|"new in"| H_002
+  I_002 -->|"prior work"| S_001
+  I_003 -->|"new in"| H_003
+  I_003 -->|"prior work"| S_002
+  I_004 -->|"new in"| H_004
+  I_004 -->|"prior work"| S_001
+  I_005 -->|"new in"| H_005
+  I_005 -->|"prior work"| S_003
+  I_006 -->|"new in"| H_006
+  I_006 -->|"prior work"| S_004
   P_001 -->|"input"| D_001
   P_001 -->|"input"| D_002
   P_001 -->|"input"| D_003
@@ -116,13 +137,15 @@ flowchart LR
   R_2 -->|"uses"| P_003
   classDef c_S stroke-width:1px
   classDef c_H stroke-width:1px
+  classDef c_I stroke-width:1px
   classDef c_Q stroke-width:1px
   classDef c_D stroke-width:1px
   classDef c_rule stroke-width:1px
   classDef c_P stroke-width:1px
   classDef c_R stroke-width:1px
-  class S_001,S_002,S_003 c_S
+  class S_001,S_002,S_003,S_004 c_S
   class H_001,H_002,H_003,H_004,H_005,H_006 c_H
+  class I_001,I_002,I_003,I_004,I_005,I_006 c_I
   class Q_001,Q_002,Q_003,Q_004,Q_005,Q_006,Q_008 c_Q
   class D_001,D_002,D_003,D_004,D_005,D_006,D_007 c_D
   class rule_deviation,rule_equality,rule_rate_interval,rule_saturation c_rule

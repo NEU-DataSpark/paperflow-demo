@@ -1,0 +1,14 @@
+id: I-006
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-24
+title: "Sampled check of saturating 8-bit addition"
+statement: "A check on random triples of whether saturating addition of signed 8-bit integers is associative."
+hypothesis: H-006
+type: advance
+status: active
+search:
+  - {where: "web search", query: "saturation arithmetic addition is not associative", date: 2026-12-24, by: kun-yu, result: "Several results say saturating addition is not associative; S-004 says associativity may fail."}
+prior_work:
+  - {source: S-004, done: "States that associativity may fail in saturation arithmetic.", difference: "Nothing new: counterexamples and their rate in one random sample."}
+assessment: {result: done, by: kun-yu, date: 2026-12-24, reasons: "It is already documented that saturating addition need not be associative."}

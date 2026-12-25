@@ -11,7 +11,7 @@ sections:
   kind: results
   text: text.md#ps-2
   overrides: assoc:R-1
-  overrides_sha256: 332eaa006bc75d5648f063ee52180d385fac11b9d8b7c7fce975772f45cfd1e6
+  overrides_sha256: ad9c6ea40cfa539376ef762597d6933a5e326d69c2375226e7ef7da20222d3ef
   blocks:
   - product: assoc:P-001
     as: table

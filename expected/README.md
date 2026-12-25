@@ -10,8 +10,9 @@ A small simulated study used to demonstrate the Paperflow structure and as a val
 
 | Kind | Count |
 | --- | --- |
-| Source | 3 |
+| Source | 4 |
 | Hypothesis | 6 |
+| Innovation | 6 |
 | Question | 7 |
 | Dataset | 7 |
 | Rule | 4 |
@@ -32,6 +33,17 @@ The complete graph of every reference, including rules and report links, is in [
 | H-004 | Addition of real numbers is associative | supported | S-001 | Q-004 | P-001 |
 | H-005 | Control: 64-bit floating-point addition fails exact associativity, but only at rounding level | supported | S-003 | Q-005, Q-006 | P-001, P-002 |
 | H-006 | Saturating addition of 8-bit integers is associative | refuted | S-001 | Q-008 | P-003 |
+
+## Innovations
+
+| ID | Hypothesis | Type | What is new | Prior work | Assessed as |
+| --- | --- | --- | --- | --- | --- |
+| I-001 | H-001 | advance | A check on random triples that addition stays associative when the positive integers are extended to zero and negatives. | S-001 | done |
+| I-002 | H-002 | advance | A check on random triples that addition of finite decimals is associative under exact comparison. | S-001 | done |
+| I-003 | H-003 | advance | A check on random triples that addition of complex numbers is associative under exact comparison. | S-002 | done |
+| I-004 | H-004 | advance | A check on random triples that addition of real numbers is associative, on the reals that can be held exactly. | S-001 | done |
+| I-005 | H-005 | advance | A measurement of how often and by how much 64-bit floating-point addition differs between the two orders. | S-003 | done |
+| I-006 | H-006 | advance | A check on random triples of whether saturating addition of signed 8-bit integers is associative. | S-004 | done |
 
 ## Questions
 
@@ -81,6 +93,7 @@ The complete graph of every reference, including rules and report links, is in [
 | S-001 | Associative property | web | unverified | H-001, H-002, H-004, H-006 |
 | S-002 | Complex number | web | verified | H-003 |
 | S-003 | Floating-point arithmetic | web | unverified | H-005 |
+| S-004 | Saturation arithmetic | web | verified | - |
 
 ## Report sections
 

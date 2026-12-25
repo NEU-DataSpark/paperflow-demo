@@ -1,0 +1,24 @@
+id: S-004
+schema_version: "1.0"
+type: web
+status: active
+csl:
+  type: webpage
+  title: "Saturation arithmetic"
+  container-title: "Wikipedia"
+URL: "https://en.wikipedia.org/wiki/Saturation_arithmetic"
+url: "https://en.wikipedia.org/wiki/Saturation_arithmetic"
+accessed: 2026-12-24
+copy:
+  file: original.json
+  sha256: 17a94528681bdfe705e7e9f988d561f16540193a168d02b190fe37779ceaad70
+  text: text.txt
+  text_sha256: 45ad48b600e3f2f859e986d99cb1e910bd643e8623904978b627de39d8d9723b
+license_note: "Text of Wikipedia, CC BY-SA 4.0; the plain-text extract text.txt is a derivative copy, attribute Wikipedia contributors"
+verified:
+  status: verified
+  by: kun-yu
+  date: 2026-12-24
+  method: read
+  note: "Read text.txt: it says familiar properties like associativity may fail in saturation arithmetic"
+tags: [mathematics, arithmetic]

@@ -38,3 +38,7 @@ verdict:
   judged_at: 2026-12-20
   evidence: [P-002]
   reasons: "Both pre-registered support tests hold: violating triples were found (Q-005) and the largest relative difference is far below the threshold (Q-006). Neither refute test holds. The control shows that the check can see a failure and that the failure is rounding error, not a gross one."
+innovation_waiver:
+  by: kun-yu
+  date: 2026-12-24
+  reason: "Teaching demo: the answer is already known, and the study is run to show the record chain, not to claim a new result."

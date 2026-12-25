@@ -1,0 +1,25 @@
+schema_version: "1.0"
+version: v7
+from: v6
+items:
+  - id: A-1
+    comments: []
+    reason: "Stated that the paper claims no contribution: every selected hypothesis
+      is recorded as already done (I-001 to I-005) and was researched under a
+      waiver, as a teaching demo."
+    visibility: public
+    status: done
+    changes:
+      - assoc:H-001
+      - assoc:I-001
+      - assoc:H-002
+      - assoc:I-002
+      - assoc:H-003
+      - assoc:I-003
+      - assoc:H-004
+      - assoc:I-004
+      - assoc:H-005
+      - assoc:I-005
+      - assoc:R-1
+      - PS-4
+    owner: kun-yu
