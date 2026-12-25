@@ -20,6 +20,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: paperflow-demo
+          # The whole history: a snapshot of the paper records a commit of the study, and `paper validate` looks it up.
+          fetch-depth: 0
 
       # The CLI lives in its own repository. It is checked out next to the study and built here.
       - uses: actions/checkout@v7
